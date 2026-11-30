@@ -19,9 +19,15 @@ const note = '<div id="demo-note" role="note">Demo: one real issue from October 
   + '<a href="https://github.com/td-sundermeyer/horizon">How it is built</a></div>'
 
 if (!html.includes('</head>') || !html.includes('</body>')) throw new Error('unexpected page structure')
-html = html.replace('</head>', css + '</head>').replace('</body>', note + '</body>')
+const PAGE = 'https://td-sundermeyer.github.io/horizon/'
+const og = '<meta property="og:type" content="website"><meta property="og:title" content="HORIZON: demo issue">'
+  + '<meta property="og:description" content="My morning briefing built in n8n: about fifty news feeds in, a three-page newspaper and a podcast out.">'
+  + `<meta property="og:url" content="${PAGE}"><meta property="og:image" content="${PAGE}social-preview.png">`
+  + '<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image">'
+html = html.replace('</head>', og + css + '</head>').replace('</body>', note + '</body>')
 
 fs.mkdirSync(new URL('demo/', root), { recursive: true })
 fs.writeFileSync(new URL('demo/index.html', root), html)
 fs.writeFileSync(new URL('demo/.nojekyll', root), '')
+fs.copyFileSync(new URL('docs/images/social-preview.png', root), new URL('demo/social-preview.png', root))
 console.log('demo/index.html', html.length, 'characters')
