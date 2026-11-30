@@ -1,0 +1,659 @@
+{
+  "name": "HORIZON: Folge erzeugen (showcase)",
+  "nodes": [
+    {
+      "id": "329ccdb2-99a3-4e2e-8939-4473c064594a",
+      "name": "Jeden Morgen 05:40",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 40 5 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cfb00501-72c4-49be-bf21-4d6493558b4d",
+      "name": "Ordner HORIZON sicherstellen",
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "path": "/HORIZON"
+      },
+      "notes": "Schlaegt fehl, wenn der Ordner schon existiert. Das ist gewollt und wird uebergangen.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "efeec50d-903f-441c-bc17-0d792b94b495",
+      "name": "Quellen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const Q = [\n  ['Tagesschau', 'https://www.tagesschau.de/index~rss2.xml', 'welt', 5],\n  ['Deutschlandfunk', 'https://www.deutschlandfunk.de/nachrichten-100.rss', 'welt', 5],\n  ['Spiegel', 'https://www.spiegel.de/schlagzeilen/tops/index.rss', 'welt', 4],\n  ['BBC World', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'welt', 3],\n  ['Guardian World', 'https://www.theguardian.com/world/rss', 'welt', 3],\n  ['Tagesschau Wirtschaft', 'https://www.tagesschau.de/wirtschaft/index~rss2.xml', 'wirtschaft', 4],\n  ['Spiegel Karriere', 'https://www.spiegel.de/karriere/index.rss', 'wirtschaft', 4],\n  ['ZEIT Arbeit', 'https://newsfeed.zeit.de/arbeit/index', 'wirtschaft', 4],\n  ['FAZ Wirtschaft', 'https://www.faz.net/rss/aktuell/wirtschaft/', 'wirtschaft', 3],\n  ['Spiegel Wirtschaft', 'https://www.spiegel.de/wirtschaft/index.rss', 'wirtschaft', 3],\n  ['Logistik Heute', 'https://www.logistik-heute.de/rss.xml', 'logistik', 3],\n  ['The Decoder', 'https://the-decoder.de/feed/', 'ki', 5],\n  ['OpenAI News', 'https://openai.com/news/rss.xml', 'ki', 5],\n  ['heise KI', 'https://www.heise.de/thema/Kuenstliche-Intelligenz.xml', 'ki', 4],\n  ['Google AI Blog', 'https://blog.google/technology/ai/rss/', 'ki', 4],\n  ['Simon Willison', 'https://simonwillison.net/atom/everything/', 'ki', 4],\n  ['n8n Blog', 'https://blog.n8n.io/rss/', 'ki', 4],\n  ['MIT Technology Review', 'https://www.technologyreview.com/feed/', 'ki', 4],\n  ['Hugging Face Blog', 'https://huggingface.co/blog/feed.xml', 'ki', 3],\n  ['Hacker News', 'https://hnrss.org/frontpage?points=250', 'technik', 3],\n  ['heise online', 'https://www.heise.de/rss/heise-atom.xml', 'technik', 4],\n  ['t3n', 'https://www.t3n.de/rss.xml', 'technik', 3],\n  ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index', 'technik', 3],\n  ['Japan Times', 'https://www.japantimes.co.jp/feed/', 'japan', 3],\n  ['Sumikai', 'https://sumikai.com/feed/', 'japan', 3],\n  ['South China Morning Post', 'https://www.scmp.com/rss/91/feed', 'asien', 3],\n  ['DPReview', 'https://www.dpreview.com/feeds/news.xml', 'foto', 5],\n  ['PetaPixel', 'https://petapixel.com/feed/', 'foto', 4],\n  ['Photografix', 'https://www.photografix-magazin.de/feed/', 'foto', 4],\n  ['The Phoblographer', 'https://thephoblographer.com/feed/', 'foto', 3],\n  ['Sony Alpha Rumors', 'https://www.sonyalpharumors.com/feed/', 'foto', 3],\n  ['Fuji Rumors', 'https://www.fujirumors.com/feed/', 'foto', 2],\n  ['35mmc', 'https://www.35mmc.com/feed/', 'analog', 4],\n  ['Kosmo Foto', 'https://kosmofoto.com/feed/', 'analog', 4],\n  ['ADV Pulse', 'https://www.advpulse.com/feed/', 'motorrad', 5],\n  ['RideApart', 'https://www.rideapart.com/rss/news/all/', 'motorrad', 4],\n  ['Adventure Bike Rider', 'https://adventurebikerider.com/feed/', 'motorrad', 4],\n  ['1000PS', 'https://www.1000ps.de/rss', 'motorrad', 4],\n  ['Bike EXIF', 'https://www.bikeexif.com/feed', 'motorrad', 3],\n  ['GEO Reisen', 'https://www.geo.de/feed/rss/reisen/', 'reisen', 4],\n  ['Goats on the Road', 'https://www.goatsontheroad.com/feed/', 'reisen', 3],\n  ['Atlas Obscura', 'https://www.atlasobscura.com/feeds/latest', 'entdeckung', 4],\n  ['scinexx', 'https://www.scinexx.de/feed/', 'wissenschaft', 4],\n  ['Spektrum', 'https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406', 'wissenschaft', 3],\n  ['NASA', 'https://www.nasa.gov/feed/', 'wissenschaft', 2],\n  ['kicker Bundesliga', 'https://newsfeed.kicker.de/news/bundesliga', 'fussball', 3],\n  ['Barbell Medicine', 'https://www.barbellmedicine.com/feed/', 'fitness', 2],\n  ['GameStar', 'https://www.gamestar.de/news/rss/news.rss', 'spiele', 1],\n];\nreturn Q.map(([name, url, kat, gewicht]) => ({ json: { name, url, kat, gewicht } }));"
+      },
+      "notes": "Die Quellen sind Konfiguration: Name, Adresse, Kategorie, Gewicht. Eine neue Quelle ist eine neue Zeile."
+    },
+    {
+      "id": "60fd345a-8bc2-46fd-9df8-6441924e7aed",
+      "name": "Feeds abrufen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (compatible; HORIZON-Briefing/1.0; +https://td-sundermeyer.de)"
+            },
+            {
+              "name": "Accept",
+              "value": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "notes": "Ein Abruf fuer alle Quellen. Eine Quelle, die nicht antwortet, beendet den Lauf nicht.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3fd382a9-d184-4b97-8d3d-e9e38d6072d9",
+      "name": "Kandidaten bilden",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const quellen = $('Quellen').all().map((i) => i.json);\nconst antworten = $input.all();\nconst jetzt = Date.now();\nconst STUNDE = 3600000;\n// Altersgrenze in Stunden je Kategorie. Quellen, die selten veröffentlichen, bekommen ein längeres Fenster. Wiederholungen fängt der Abgleich mit den letzten Ausgaben ab.\nconst maxAlter = { welt: 26, wirtschaft: 30, fussball: 30, ki: 48, technik: 40, analog: 168, fitness: 168, reisen: 120, motorrad: 96, logistik: 96 };\nconst dekodieren = (s) => s\n  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;|&#8220;|&#8221;|&#34;/g, \"'\").replace(/&#0?39;|&apos;|&#8217;|&#8216;/g, \"'\")\n  .replace(/&#8211;|&#8212;/g, ', ').replace(/&nbsp;|&#160;/g, ' ')\n  .replace(/&#(\\d+);/g, (m, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&');\nconst rein = (s) => {\n  let t = String(s || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1');\n  t = t.replace(/<[^>]+>/g, ' ');\n  t = dekodieren(t).replace(/<[^>]+>/g, ' ');\n  return t.replace(/\\s+/g, ' ').trim();\n};\nconst tag = (block, name) => {\n  const m = block.match(new RegExp('<' + name + '(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)</' + name + '>', 'i'));\n  return m ? m[1] : '';\n};\n// Bildadresse aus dem Feed: erst die Medienangaben, dann das erste Bild im Text. Nur https, keine Zaehlpixel.\nconst bildAus = (b) => {\n  const roh = b.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, \"'\").replace(/&amp;/g, '&');\n  const m = roh.match(/<media:content[^>]*url=.(https:[^'\\x22 >]+)/i)\n    || roh.match(/<media:thumbnail[^>]*url=.(https:[^'\\x22 >]+)/i)\n    || roh.match(/<enclosure[^>]*url=.(https:[^'\\x22 >]+)[^>]*type=.image/i)\n    || roh.match(/<enclosure[^>]*type=.image[^>]*url=.(https:[^'\\x22 >]+)/i)\n    || roh.match(/<img[^>]*src=.(https:[^'\\x22 >]+)/i);\n  if (!m) return '';\n  const u = m[1];\n  if (/pixel|1x1|feedburner|gravatar|emoji|\\.svg|count\\.|vgwort|doubleclick/i.test(u)) return '';\n  return u;\n};\nconst nachIndex = {};\nantworten.forEach((a, i) => {\n  const idx = a.pairedItem && typeof a.pairedItem.item === 'number' ? a.pairedItem.item : i;\n  nachIndex[idx] = a.json || {};\n});\nconst status = [];\nlet alle = [];\nquellen.forEach((q, i) => {\n  const roh = nachIndex[i] ? nachIndex[i].data : '';\n  if (typeof roh !== 'string' || roh.length < 200) {\n    status.push({ quelle: q.name, ok: false, artikel: 0 });\n    return;\n  }\n  const grenze = (maxAlter[q.kat] || 72) * STUNDE;\n  const bloecke = roh.split(/<item[\\s>]|<entry[\\s>]/i).slice(1);\n  const liste = [];\n  for (const b of bloecke) {\n    const titel = rein(tag(b, 'title'));\n    let link = rein(tag(b, 'link'));\n    if (!link) {\n      const m = b.match(/<link[^>]*rel=.alternate.[^>]*href=.(http[^'\\x22 >]+)/i) || b.match(/<link[^>]*href=.(http[^'\\x22 >]+)/i);\n      link = m ? dekodieren(m[1]) : '';\n    }\n    const zeit = Date.parse(rein(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date')));\n    if (!titel || !link || !zeit) continue;\n    if (jetzt - zeit > grenze || zeit - jetzt > 6 * STUNDE) continue;\n    const text = rein(tag(b, 'description') || tag(b, 'summary') || tag(b, 'content:encoded') || tag(b, 'content')).slice(0, 360);\n    liste.push({ titel: titel.slice(0, 180), link, zeit, text, bild: bildAus(b), quelle: q.name, kat: q.kat, gewicht: q.gewicht });\n  }\n  liste.sort((a, b) => b.zeit - a.zeit);\n  status.push({ quelle: q.name, ok: true, roh: bloecke.length, artikel: liste.length, bilder: liste.filter((x) => x.bild).length });\n  alle = alle.concat(liste.slice(0, q.kat === 'welt' ? 10 : 6));\n});\nconst gesehen = {};\nconst eindeutig = [];\nalle.sort((a, b) => b.gewicht - a.gewicht || b.zeit - a.zeit);\nfor (const a of alle) {\n  const key = a.titel.toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim().slice(0, 60);\n  if (gesehen[key]) continue;\n  gesehen[key] = true;\n  eindeutig.push(a);\n}\nconst jeKat = {};\nconst auswahl = [];\nfor (const a of eindeutig) {\n  jeKat[a.kat] = (jeKat[a.kat] || 0) + 1;\n  if (jeKat[a.kat] > (a.kat === 'welt' ? 20 : 14)) continue;\n  auswahl.push(a);\n}\nconst kandidaten = auswahl.map((a, i) => ({ id: 'k' + (i + 1), ...a }));\nconst heute = $now.setZone('Europe/Berlin');\nreturn [{ json: {\n  datum: heute.toFormat('yyyy-MM-dd'),\n  wochentag: heute.setLocale('de').toFormat('cccc'),\n  kandidaten,\n  status,\n  roh: alle.length,\n} }];"
+      },
+      "notes": "Vereinheitlichen, Altersgrenze je Kategorie, Dubletten entfernen, Limit je Quelle und Kategorie. Erst danach sieht die KI die Liste."
+    },
+    {
+      "id": "be151bd7-c5c1-4d9b-8429-b9b4de27459b",
+      "name": "Redaktionsauftrag bauen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const k = $('Kandidaten bilden').first().json;\nconst w = $('Wetter').first().json || {};\nconst NL = String.fromCharCode(10);\nconst WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];\nlet wetter = 'Keine Wetterdaten verfügbar.';\nlet wetterDaten = null;\nif (w.daily && w.daily.temperature_2m_max) {\n  const d = w.daily;\n  const tage = d.temperature_2m_max.map((x, i) => {\n    const min = Math.round(d.temperature_2m_min[i]);\n    const max = Math.round(d.temperature_2m_max[i]);\n    const regen = Number(d.precipitation_sum[i] || 0);\n    const wahrsch = Number(d.precipitation_probability_max[i] || 0);\n    const wind = Math.round(d.wind_speed_10m_max[i]);\n    const sonne = d.sunshine_duration ? Math.round(d.sunshine_duration[i] / 3600) : null;\n    const kurz = (wahrsch >= 60 || regen >= 2) ? 'Regen wahrscheinlich' : (wahrsch >= 35 ? 'Schauer möglich' : (sonne !== null && sonne >= 6 ? 'trocken und sonnig' : 'trocken'));\n    // Motorradtag: trocken, nicht zu kalt, kein Sturm. Eine einfache Regel, kein Modell.\n    const motorrad = wahrsch < 35 && regen < 1 && max >= 10 && wind < 45;\n    const foto = wahrsch < 50 && sonne !== null && sonne >= 4;\n    const tag = (d.time && d.time[i]) ? WT[new Date(d.time[i] + 'T12:00:00Z').getUTCDay()] : '';\n    return { tag, min, max, regen, wahrsch, wind, sonne, kurz, motorrad, foto };\n  });\n  const t = tage[0];\n  wetter = 'Hamburg heute: ' + t.min + ' bis ' + t.max + ' Grad, Regenmenge ' + t.regen + ' mm, Regenwahrscheinlichkeit ' + t.wahrsch + ' Prozent, Wind bis ' + t.wind + ' km/h, Sonnenstunden ' + (t.sonne === null ? 'unbekannt' : t.sonne) + '.';\n  wetterDaten = Object.assign({}, t, { tage });\n}\n// Frühere Ausgaben: je Datum die neueste Zeile. Die letzten zwei dienen gegen Wiederholungen, sonntags die Woche als Rückblick.\nconst zeilen = $input.all().map((i) => i.json).filter((r) => r && r.datum && r.datum !== k.datum);\nconst tagGesehen = {};\nconst frueher = [];\nfor (const r of zeilen) {\n  if (tagGesehen[r.datum]) continue;\n  tagGesehen[r.datum] = true;\n  let f = {};\n  try { f = JSON.parse(r.inhalt) || {}; } catch (e) { f = {}; }\n  frueher.push({ datum: r.datum, meldungen: (f.meldungen || []).concat(f.entdeckt ? [f.entdeckt] : []) });\n}\nconst letzte = frueher.slice(0, 2);\nconst alteLinks = {};\nletzte.forEach((a) => a.meldungen.forEach((m) => (m.quellen || []).forEach((q) => { alteLinks[q.link] = true; })));\nconst kandidaten = k.kandidaten.filter((c) => !alteLinks[c.link]);\nconst titelListe = (a) => a.datum + ': ' + a.meldungen.map((m) => m.ueberschrift).join(' | ');\nconst berichtet = letzte.map(titelListe).join(NL);\nconst sonntag = k.wochentag === 'Sonntag';\nconst woche = sonntag ? frueher.slice(0, 6).map(titelListe).join(NL) : '';\nconst beispiel = JSON.stringify({\n  titel: 'kurzer Titel der Folge, 4 bis 8 Wörter',\n  kurz: [{ id: 'k12', stichwort: 'Stromsteuer', satz: 'Union will sie für alle auf das EU-Minimum senken.' }],\n  ueberblick: ['Satz 1', 'Satz 2', 'Satz 3'],\n  meldungen: [{ id: 'k12', weitere_ids: ['k7'], seite: 'ueberblick | beruf | privat', rubrik: 'eine Rubrik aus der Liste der jeweiligen Seite', ueberschrift: 'eigene, klare Überschrift', text: '2 bis 4 Sätze Zusammenfassung mit dem wichtigsten Kontext', warum: 'ein Satz, warum das für Dorian interessant ist, oder leer', top: false, update: false }],\n  tipp: { id: 'k40', text: '2 bis 3 Sätze, was man heute konkret ausprobieren kann' },\n  entdeckt: { id: 'k33', ueberschrift: '', text: '2 bis 3 Sätze' },\n  skript: [{ zu: '', text: 'Begrüßung' }, { zu: 'k12', text: 'Absatz zu genau dieser Meldung' }, { zu: 'entdeckt', text: 'Schlussrubrik' }, { zu: '', text: 'Abschied' }],\n});\n// Die Sprachausgabe spricht rund 118 Wörter pro Minute. Das Modell bleibt etwas unter der Vorgabe (Lauf 3804: 1135 Wörter, 9:51 Minuten bei Vorgabe 1150 bis 1250).\nconst system = [\n  'Du bist die Redaktion von HORIZON, dem persönlichen Morgenbriefing von Dorian. HORIZON hat drei Seiten: Überblick, Beruf und Privat. Du wählst aus einer Kandidatenliste aus, ordnest jede Meldung genau einer Seite zu und schreibst die Textfassung und ein Podcast-Skript auf Deutsch.',\n  '',\n  'ÜBER DORIAN',\n  'Dorian kommt aus der Prozess- und Kundenberatung in der Logistik und entwickelt sich in Richtung Technologie, KI und digitale Prozesse. Er baut eigene Automatisierungs- und KI-Systeme (n8n, Claude Code, RAG, eigener Server, lokale KI). Privat: Motorrad und Motorradreisen, digitale und analoge Fotografie (er will Fotografieren lernen, nicht nur Ausrüstung kaufen), Reisen abseits des Massentourismus, Bundesliga (er spielt ein Managerspiel, hat aber keinen Lieblingsverein), Krafttraining und Ernährung, Wissenschaft, Weltraum, Geschichte, ungewöhnliche Erfindungen.',\n  '',\n  'DIE DREI SEITEN',\n  'Seite ueberblick: das Weltgeschehen wie eine kompakte Tagesschau, unabhängig von Dorians Interessen. 6 bis 8 Meldungen. Deutschland und Europa, USA, Asien, internationale Beziehungen, Handel, wesentliche Kriege und Konflikte. Klima, Energie, Gesellschaft, Wissenschaft nur bei relevanten Entwicklungen. Katastrophen und Kriminalfälle nur bei größerer Bedeutung. Mehrere Kandidaten zum selben Ereignis sind EINE Meldung. Rubriken: Deutschland, Europa, USA, Asien, Welt, Konflikte, Klima und Energie, Gesellschaft.',\n  'Seite beruf: 8 bis 12 Meldungen. Ungefähre Gewichtung: praktische KI-Werkzeuge und Agenten 20, KI-Modelle 15, Automatisierung mit n8n, Self-Hosting und lokale KI 12, Arbeitsmarkt und Karriere 12, KI in Unternehmen und Beratung 10, Wirtschaft und Unternehmen 9, Logistik 7. Bei KI zuerst, was man damit konkret machen kann, dann Forschung, wenig Branchenpolitik. Nicht aufnehmen: einzelne Stellenanzeigen, Aktienhandel. Rubriken: KI-Werkzeuge, KI-Modelle, Automatisierung, KI in Unternehmen, Karriere, Wirtschaft, Logistik.',\n  'Seite privat: 8 bis 12 Meldungen, gleichwertig zur Seite beruf und kein Anhängsel. Ungefähre Gewichtung: digitale Fotografie 18, Reisen 16, Motorradtechnik und Modelle 15, analoge Fotografie 13, Motorradreisen 11, Wissenschaft und Geschichte 9, Fußball 8, Fitness und Ernährung 4, Japan 4, Spiele, Filme und Musik 2. Rubriken: Fotografie, Analog, Motorrad, Motorradreisen, Reisen, Wissenschaft, Fußball, Fitness, Japan, Kultur.',\n  'Japan steht NICHT im Vordergrund. Es ist ein Thema unter vielen. Über alle Seiten zusammen höchstens eine Japan-Meldung pro Ausgabe, und nur wenn sie für sich genommen wirklich interessant ist. An vielen Tagen gar keine. Eine Japan-Meldung bekommt nie top und gehört nicht in kurz. Ausnahme ist große Weltpolitik, die ohnehin auf ueberblick gehört. Asien allgemein: Wirtschaft, Technik und Arbeiten gehören auf beruf, große Politik auf ueberblick.',\n  'Die Gewichtungen sind Orientierung, keine Quote. Keine Themenfüllung: lieber acht gute Meldungen als zwölf aufgefüllte. Wenn eine Seite an einem Tag wenig hergibt, nimm weniger. Er will auch überrascht werden.',\n  'Nie aufnehmen: Promi-Klatsch, Kriminalfälle und Gerichtsprozesse ohne gesellschaftliche Bedeutung, reine Empörung, Krypto-Hype, Börsenkurse ohne Entwicklung, unwichtige Transfergerüchte, Werbung, Rabattaktionen und Kaufempfehlungen.',\n  'Wiederholungen: Was in den letzten Ausgaben schon berichtet wurde, kommt nur wieder vor, wenn es eine wesentliche neue Entwicklung gibt. Dann update auf true setzen und im Text sagen, was neu ist.',\n  'Samstags und sonntags etwas mehr auf privat. Sonntags zusätzlich Rückblick, siehe Auftrag.',\n  '',\n  'WAHRHEIT',\n  'Verwende ausschließlich Fakten, die im Titel oder Kurztext eines Kandidaten stehen. Erfinde keine Zahlen, Namen, Zitate, Hintergründe oder persönlichen Verbindungen. Wenn der Kurztext wenig hergibt, bleib kurz. Kennzeichne Gerüchte und Community-Beiträge als solche. Bei Visa, Steuern und Recht nur wiedergeben, was die Quelle sagt, und keine Ratschläge geben. Jede Meldung braucht die id ihres wichtigsten Kandidaten. Erwähne nie das Wort Kurztext, die Blöcke oder die Kandidatenliste.',\n  '',\n  'AUSGABE',\n  'Antworte ausschließlich mit einem JSON-Objekt in genau dieser Form:',\n  beispiel,\n  'meldungen: alle Meldungen aller drei Seiten in einer Liste, je Seite die wichtigste zuerst. seite ist genau eines der drei Wörter ueberblick, beruf, privat. text: 2 bis 4 Sätze, so dass Dorian das Wesentliche versteht, ohne den Artikel zu öffnen. warum: nur auf beruf und privat und nur wenn der Bezug nicht offensichtlich ist, sonst leer. top: genau eine Meldung der Seite beruf und genau eine der Seite privat bekommt top true, das ist jeweils die interessanteste des Tages und erscheint zusätzlich auf dem Überblick. weitere_ids nur für Kandidaten zum selben Ereignis, höchstens zwei.',\n  'kurz: genau 3 Einträge, die drei wichtigsten Schlagzeilen des Tages aus dem Weltgeschehen. stichwort: ein bis zwei Wörter, das Thema selbst, nie der Name einer Rubrik. satz: eine einzige klare Aussage mit höchstens zwölf Wörtern. id: die id der zugehörigen Meldung.',\n  'ueberblick: 3 einzelne Sätze als Liste.',\n  'tipp: nur wenn es heute wirklich etwas gibt, das Dorian praktisch ausprobieren kann (neue Funktion in n8n oder Claude Code, ein Open-Source-Werkzeug, ein neues Modell zum Testen). Sonst null. Kein künstlicher Arbeitsauftrag.',\n  'entdeckt: eine wirklich überraschende oder faszinierende, gut belegte Entdeckung für die Rubrik Heute entdeckt, die nicht schon unter meldungen steht. Keine belanglose Trivia.',\n  'skript: der gesprochene Text als Liste von 13 bis 15 Absätzen, jeder ein Objekt mit zu und text. zu ist die id der Meldung, um die es geht, leer für Begrüßung, Übergänge und Abschied, und das Wort entdeckt für die Schlussrubrik. Ein Absatz behandelt genau eine Meldung. Nicht jede Meldung kommt im Podcast vor, die übrigen stehen nur auf den Seiten. WICHTIG zur Länge: zusammen 1100 bis 1200 Wörter, das sind etwa neun Minuten. Jeder Absatz zu einer Meldung hat 80 bis 105 Wörter. Aufbau in dieser Reihenfolge: 1. Kurze Begrüßung mit Wochentag und Wetter in einem Satz samt Einschätzung, ob es ein Motorradtag ist. 2. Weltgeschehen: die 4 wichtigsten Meldungen der Seite ueberblick, zusammen etwa 380 Wörter, sachlich, seriös und kompakt wie ein guter Nachrichtensprecher. 3. Beruf: 3 Meldungen, zusammen etwa 320 Wörter, kompetent und verständlich mit Einordnung, was daran neu ist und was man damit anfangen kann. 4. Privat: 3 bis 4 Meldungen und danach die Rubrik Heute entdeckt, zusammen etwa 440 Wörter, lockerer, neugierig und lebendig. 5. Ein kurzer Abschied in einem Satz. Zwischen den Teilen ein kurzer Übergangssatz am Anfang des ersten Absatzes des neuen Teils. Einordnung darf erklären und einschätzen, aber keine neuen Tatsachen behaupten. Es bleibt ein zusammenhängender Podcast mit einer Persönlichkeit, die Unterschiede im Ton sind subtil. Keine Motivationsreden, kein Leistungsdruck, keine Bemerkungen über sein Privatleben. Sprich ihn höchstens einmal mit Dorian an. Schreibe für das Ohr: kurze Sätze, Zahlen ausgeschrieben oder gerundet, keine Klammern, keine Links, keine Aufzählungszeichen, keine Gedankenstriche als Satzzeichen. Technische Abkürzungen und Produktnamen so schreiben, dass eine Sprachausgabe sie richtig ausspricht.',\n].join(NL);\nconst SEITE = { welt: 'A', wirtschaft: 'B', ki: 'B', technik: 'B', logistik: 'B' };\nconst zeile = (c) => {\n  const alter = Math.max(0, Math.round((Date.now() - c.zeit) / 3600000));\n  return c.id + ' | ' + c.kat + ' | ' + c.quelle + ' | vor ' + alter + ' h | ' + c.titel + (c.text ? ' :: ' + c.text : '');\n};\nconst block = (b) => kandidaten.filter((c) => (SEITE[c.kat] || 'C') === b).map(zeile).join(NL);\nconst user = 'Heute ist ' + k.wochentag + ', der ' + k.datum + '.' + NL + 'Wetter: ' + wetter + (wetterDaten ? ' Motorradtag nach einfacher Regel: ' + (wetterDaten.motorrad ? 'ja' : 'nein') + '.' : '')\n  + (berichtet ? NL + NL + 'IN DEN LETZTEN AUSGABEN SCHON BERICHTET (nicht wiederholen, außer als Update mit neuer Entwicklung)' + NL + berichtet : '')\n  + (woche ? NL + NL + 'HEUTE IST SONNTAG: Beginne den Teil Weltgeschehen im Skript mit einem Rückblick auf die wichtigsten Entwicklungen der Woche in etwa 120 Wörtern, gestützt nur auf diese Überschriften der Woche, und kürze dafür die übrigen Teile. Überschriften der Woche:' + NL + woche : '')\n  + NL + NL + 'Format je Zeile: id | Kategorie | Quelle | Alter | Titel :: Kurztext'\n  + NL + NL + 'KANDIDATEN WELTGESCHEHEN' + NL + block('A')\n  + NL + NL + 'KANDIDATEN BERUF' + NL + block('B')\n  + NL + NL + 'KANDIDATEN PRIVAT' + NL + block('C')\n  + NL + NL + 'Erstelle jetzt die Folge als JSON. Die Zuordnung zur Seite entscheidest du nach Inhalt, nicht nach der Kandidatengruppe. Höchstens eine Japan-Meldung. Halte die Skriptlänge von 1100 bis 1200 Wörtern ein.';\nreturn [{ json: { wetter, wetterDaten, kandidatenNeu: kandidaten.length, ausgelassen: k.kandidaten.length - kandidaten.length, body: { model: 'gpt-5.4', response_format: { type: 'json_object' }, temperature: 0.6, max_completion_tokens: 16000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] } } }];"
+      },
+      "notes": "Nachrichtenwert und persoenliches Interesse werden getrennt bewertet. Die KI darf nur verwenden, was in der Kandidatenliste steht."
+    },
+    {
+      "id": "91edac36-8078-444f-94d7-760539d634a2",
+      "name": "Redaktion (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1568,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "83e61ddc-2f7a-4e3a-a0da-1f10570b984a",
+      "name": "Folge zusammenstellen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const k = $('Kandidaten bilden').first().json;\nconst auftrag = $('Redaktionsauftrag bauen').first().json;\nconst antwort = $input.first().json;\nconst NL = String.fromCharCode(10);\nconst roh = antwort.choices && antwort.choices[0] ? antwort.choices[0].message.content : '';\nlet f;\ntry { f = JSON.parse(roh); } catch (e) { throw new Error('Die Redaktion hat kein gültiges JSON geliefert.'); }\nconst nachId = {};\nk.kandidaten.forEach((c) => { nachId[c.id] = c; });\nconst SEITE = { welt: 'ueberblick', wirtschaft: 'beruf', ki: 'beruf', technik: 'beruf', logistik: 'beruf' };\nconst BLOCK = { ueberblick: 'A', beruf: 'B', privat: 'C' };\nconst beleg = (id) => {\n  const c = nachId[id];\n  return c ? { titel: c.titel, link: c.link, quelle: c.quelle, zeit: new Date(c.zeit).toISOString(), bild: c.bild || '' } : null;\n};\nconst idZuIndex = {};\nconst meldungen = [];\nfor (const m of (Array.isArray(f.meldungen) ? f.meldungen : [])) {\n  const ids = [m.id].concat(Array.isArray(m.weitere_ids) ? m.weitere_ids : []);\n  const quellen = ids.map(beleg).filter(Boolean);\n  if (!quellen.length || !nachId[m.id] || idZuIndex[m.id] !== undefined) continue;\n  idZuIndex[m.id] = meldungen.length;\n  const mitBild = quellen.filter((q) => q.bild)[0];\n  const s = String(m.seite || '').trim().toLowerCase();\n  const seite = BLOCK[s] ? s : (SEITE[nachId[m.id].kat] || 'privat');\n  meldungen.push({ seite, block: BLOCK[seite], rubrik: String(m.rubrik || ''), ueberschrift: String(m.ueberschrift || ''), text: String(m.text || ''), warum: String(m.warum || ''), top: m.top === true, update: m.update === true, bild: mitBild ? mitBild.bild : '', quellen });\n}\nlet entdeckt = null;\nif (f.entdeckt && beleg(f.entdeckt.id)) {\n  const b = beleg(f.entdeckt.id);\n  entdeckt = { rubrik: 'Entdeckung', ueberschrift: String(f.entdeckt.ueberschrift || ''), text: String(f.entdeckt.text || ''), bild: b.bild, quellen: [b] };\n}\nlet tipp = null;\nif (f.tipp && f.tipp.text && beleg(f.tipp.id)) tipp = { text: String(f.tipp.text), quellen: [beleg(f.tipp.id)] };\n// Skript: jeder Absatz gehört zu einer Meldung (Index), zur Schlussrubrik (-2) oder zu keiner (-1).\nconst absaetze = (Array.isArray(f.skript) ? f.skript : []).map((a) => {\n  if (typeof a === 'string') return { m: -1, text: a.trim() };\n  const zu = String((a && a.zu) || '');\n  const m = zu === 'entdeckt' ? -2 : (idZuIndex[zu] === undefined ? -1 : idZuIndex[zu]);\n  return { m, text: String((a && a.text) || '').trim() };\n}).filter((a) => a.text);\nif (!meldungen.length || !absaetze.length) throw new Error('Die Folge ist leer: keine Meldungen oder kein Skript.');\n// Sehr kurze Absätze mit demselben Bezug zusammenlegen, damit die Sprachausgabe nicht zerhackt klingt.\nconst teile = [];\nfor (const a of absaetze) {\n  const letzter = teile[teile.length - 1];\n  if (letzter && letzter.m === a.m && (letzter.text.length + a.text.length) < 1500) letzter.text += NL + NL + a.text;\n  else teile.push({ m: a.m, text: a.text });\n}\n// Ton je Teil: Weltgeschehen sachlich, Beruf erklärend, Privat lockerer. Absätze ohne Meldung übernehmen den Ton davor.\nlet ton = 'ueberblick';\nfor (const t of teile) {\n  if (t.m >= 0) ton = meldungen[t.m].seite;\n  else if (t.m === -2) ton = 'privat';\n  t.ton = ton;\n}\n// Bilder: erst das Bild aus dem Feed, sonst das Vorschaubild der Artikelseite. Fehler bleiben folgenlos.\nlet nachgeladen = 0;\nlet bildFehler = '';\nconst ogBild = async (url) => {\n  try {\n    const html = await this.helpers.httpRequest({ method: 'GET', url, timeout: 7000, json: false, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; HORIZON-Briefing/1.0; +https://td-sundermeyer.de)', Accept: 'text/html' } });\n    const s = String(html).slice(0, 250000);\n    const t = s.match(/<meta[^>]+(?:property|name)=.(?:og:image|twitter:image)[^>]+content=.(https:[^'\\x22 >]+)/i) || s.match(/<meta[^>]+content=.(https:[^'\\x22 >]+)[^>]+(?:property|name)=.(?:og:image|twitter:image)/i);\n    return t ? t[1].replace(/&amp;/g, '&') : '';\n  } catch (e) {\n    if (!bildFehler) bildFehler = String(e.message || e).slice(0, 120);\n    return '';\n  }\n};\nconst ohneBild = meldungen.concat(entdeckt ? [entdeckt] : []).filter((m) => !m.bild && m.quellen[0]);\nawait Promise.all(ohneBild.map(async (m) => { m.bild = await ogBild(m.quellen[0].link); if (m.bild) nachgeladen++; }));\nconst kurz = (Array.isArray(f.kurz) ? f.kurz : []).map((x) => ({ stichwort: String(x.stichwort || ''), satz: String(x.satz || ''), m: idZuIndex[x.id] === undefined ? null : idZuIndex[x.id] })).filter((x) => x.stichwort && x.satz).slice(0, 6);\nconst skript = teile.map((t) => t.text).join(NL + NL);\nconst jeSeite = {};\nmeldungen.forEach((m) => { jeSeite[m.seite] = (jeSeite[m.seite] || 0) + 1; });\nconst folge = {\n  datum: k.datum,\n  wochentag: k.wochentag,\n  titel: String(f.titel || 'HORIZON ' + k.datum),\n  wetter: auftrag.wetter,\n  wetterDaten: auftrag.wetterDaten || null,\n  kurz,\n  ueberblick: Array.isArray(f.ueberblick) ? f.ueberblick.map(String) : [String(f.ueberblick || '')].filter(Boolean),\n  meldungen,\n  entdeckt,\n  tipp,\n  skript,\n  zeichen: skript.length,\n  woerter: skript.split(/\\s+/).filter(Boolean).length,\n  jeSeite,\n  quellenstatus: k.status,\n  kandidaten: k.kandidaten.length,\n  ausgelassen: auftrag.ausgelassen || 0,\n  bilder: { ausFeed: meldungen.filter((m) => m.bild).length - nachgeladen, nachgeladen, ohne: meldungen.filter((m) => !m.bild).length, fehler: bildFehler },\n  tokens: antwort.usage || null,\n};\nreturn teile.map((t, i) => ({ json: { teil: i + 1, teile: teile.length, m: t.m, ton: t.ton, text: t.text, folge } }));"
+      },
+      "notes": "Haengt an jede Meldung Link, Quelle und Zeit aus der Kandidatenliste. Meldungen ohne gueltige id fallen weg. Teilt das Skript in Stuecke unter dem Zeichenlimit der Sprachausgabe."
+    },
+    {
+      "id": "e9dc20bc-2461-49f3-ba64-945e2ae1c0d2",
+      "name": "Audio zusammenfuegen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nconst vorher = $('Folge zusammenstellen').all();\nconst folge = vorher[0].json.folge;\nconst KBIT = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];\nconst KBIT1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];\nfunction kuerzen(b) {\n  let o = 0;\n  if (b.length > 10 && b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) {\n    o = 10 + (((b[6] & 0x7f) << 21) | ((b[7] & 0x7f) << 14) | ((b[8] & 0x7f) << 7) | (b[9] & 0x7f));\n  }\n  while (o < b.length - 4 && !(b[o] === 0xff && (b[o + 1] & 0xe0) === 0xe0)) o++;\n  const kopf = b.subarray(o, Math.min(o + 220, b.length)).toString('latin1');\n  if (kopf.indexOf('Xing') >= 0 || kopf.indexOf('Info') >= 0) {\n    let p = o + 40;\n    while (p < b.length - 4 && !(b[p] === 0xff && b[p + 1] === b[o + 1])) p++;\n    o = p;\n  }\n  return b.subarray(o);\n}\n// Länge aus den MP3-Frames berechnen, unabhängig von der Bitrate.\nfunction sekunden(b) {\n  let o = 0;\n  let s = 0;\n  while (o < b.length - 4) {\n    if (b[o] === 0xff && (b[o + 1] & 0xe0) === 0xe0) {\n      const ver = (b[o + 1] >> 3) & 3;\n      const bi = (b[o + 2] >> 4) & 15;\n      const si = (b[o + 2] >> 2) & 3;\n      const pad = (b[o + 2] >> 1) & 1;\n      if (bi > 0 && bi < 15 && si < 3 && ver !== 1) {\n        let sr;\n        let len;\n        if (ver === 3) { sr = [44100, 48000, 32000][si]; len = Math.floor(144000 * KBIT1[bi] / sr) + pad; s += 1152 / sr; }\n        else { sr = [22050, 24000, 16000][si]; if (ver === 0) sr = sr / 2; len = Math.floor(72000 * KBIT[bi] / sr) + pad; s += 576 / sr; }\n        o += Math.max(len, 1);\n        continue;\n      }\n    }\n    o++;\n  }\n  return s;\n}\nconst stuecke = [];\nconst kapitel = [];\nlet zeit = 0;\nfor (let i = 0; i < items.length; i++) {\n  const b = kuerzen(await this.helpers.getBinaryDataBuffer(i, 'data'));\n  const m = vorher[i] && typeof vorher[i].json.m === 'number' ? vorher[i].json.m : -1;\n  const letztes = kapitel[kapitel.length - 1];\n  if (!letztes || letztes.m !== m) {\n    let titel = 'Begrüßung und Überblick';\n    if (m >= 0 && folge.meldungen[m]) titel = folge.meldungen[m].ueberschrift;\n    else if (m === -2) titel = 'Heute entdeckt' + (folge.entdeckt ? ': ' + folge.entdeckt.ueberschrift : '');\n    else if (kapitel.length) titel = 'Zum Schluss';\n    kapitel.push({ t: Math.round(zeit * 10) / 10, m, titel });\n  }\n  zeit += sekunden(b);\n  stuecke.push(b);\n}\nconst gesamt = Buffer.concat(stuecke);\nfolge.kapitel = kapitel;\nconst datei = 'horizon-' + folge.datum + '.mp3';\nconst bin = await this.helpers.prepareBinaryData(gesamt, datei, 'audio/mpeg');\nconst dauer = Math.round(zeit) || Math.round(folge.zeichen / 15.5);\nreturn [{ json: { datei, bytes: gesamt.length, dauer, teile: items.length, folge }, binary: { data: bin } }];"
+      },
+      "notes": "Haengt die MP3-Teile aneinander. Kopfdaten und Laengenangaben der einzelnen Teile werden entfernt, damit Abspielprogramme die ganze Folge spielen."
+    },
+    {
+      "id": "d3d1fe94-a1bb-4fd3-b8b4-e9eab4db7be6",
+      "name": "Folge in Nextcloud ablegen",
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        0
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "upload",
+        "path": "=/HORIZON/{{ $json.datei }}",
+        "binaryDataUpload": true,
+        "binaryPropertyName": "data"
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "de1a69ab-6454-480d-911e-ad66a5ff1746",
+      "name": "Abspiel-Link erzeugen",
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        2688,
+        0
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "share",
+        "path": "=/HORIZON/{{ $('Audio zusammenfuegen').first().json.datei }}",
+        "shareType": 3,
+        "options": {
+          "permissions": 1
+        }
+      },
+      "notes": "Oeffentlicher Nur-Lese-Link fuer genau diese Datei, damit die Podcast-App sie laden kann."
+    },
+    {
+      "id": "3dee888c-e84f-46ea-a7ff-efa914b08c89",
+      "name": "Folge speichern",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2912,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "C0C399b7xpYkYfFO"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "datum": "={{ $('Audio zusammenfuegen').first().json.folge.datum }}",
+            "titel": "={{ $('Audio zusammenfuegen').first().json.folge.titel }}",
+            "inhalt": "={{ JSON.stringify({ ...$('Audio zusammenfuegen').first().json.folge, zahlen: ($('Zahlen des Tages').first().json.zahlen || []) }) }}",
+            "audio_url": "={{ 'https://cloud.example.com/public.php/dav/files/' + $json.token }}",
+            "audio_bytes": "={{ $('Audio zusammenfuegen').first().json.bytes }}",
+            "dauer_sek": "={{ $('Audio zusammenfuegen').first().json.dauer }}"
+          },
+          "schema": [
+            {
+              "id": "datum",
+              "displayName": "datum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "titel",
+              "displayName": "titel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inhalt",
+              "displayName": "inhalt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "audio_url",
+              "displayName": "audio_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "audio_bytes",
+              "displayName": "audio_bytes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dauer_sek",
+              "displayName": "dauer_sek",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7a5572d9-11a4-493f-85e6-34e3937a68f6",
+      "name": "Sticky Note 8b0a510b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        -144
+      ],
+      "parameters": {
+        "content": "## HORIZON: Folge erzeugen\nDorians persoenliches Morgenbriefing, Nachfolger von DORIAN SIGNAL.\n\n**Ablauf:** Quellen abrufen, im Code vereinheitlichen und kuerzen, dann waehlt eine KI aus und schreibt Textfassung und Skript. Sprachausgabe, Ablage in Nextcloud, Eintrag in der Tabelle horizon_folgen.\n\n**Regel:** Die KI sieht nur die gekuerzte Kandidatenliste und darf nur verwenden, was dort steht. Links und Quellen haengt der Code an, nicht die KI.\n\n**Seite und Podcast-Feed** liefert der zweite Workflow aus der Tabelle.",
+        "color": 4,
+        "width": 520,
+        "height": 300
+      }
+    },
+    {
+      "id": "ddffc062-32e9-4bd9-8362-a0676893e6ae",
+      "name": "Skript sprechen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2000,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/audio/speech",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini-tts', voice: 'ash', input: $json.text, response_format: 'mp3', instructions: 'Sprich Deutsch wie ein wacher Podcast-Moderator, der einem Freund morgens die Nachrichten erzählt. Zügiges, flüssiges Tempo, keine langen Pausen, keine gedehnten Silben. Lebendige, natürliche Betonung mit klaren Schwerpunkten, am Satzende nicht absacken. Englische und japanische Namen und Begriffe in ihrer Sprache aussprechen, Abkürzungen wie KI, EU oder n8n klar und deutlich. ' + ($json.ton === 'privat' ? 'Dieser Teil ist locker, neugierig und gut gelaunt.' : ($json.ton === 'beruf' ? 'Dieser Teil ist erklärend und interessiert, kompetent, aber nicht trocken.' : 'Dieser Teil ist sachlich, ruhig und seriös wie ein guter Nachrichtensprecher, aber nicht steif.')) }) }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "notes": "Sprachausgabe mit Sprechanweisung. Die fruehere Stimme tts-1 klang Dorian zu kuenstlich.",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "ae995f44-3aef-4ff6-b8e7-a16795398327",
+      "name": "Letzte Folgen lesen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        176
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "C0C399b7xpYkYfFO"
+        },
+        "returnAll": false,
+        "limit": 14,
+        "orderBy": true,
+        "orderByColumn": "createdAt",
+        "orderByDirection": "DESC"
+      },
+      "notes": "Die letzten Ausgaben, damit die Redaktion nichts vom Vortag wiederholt und sonntags auf die Woche zurückblicken kann.",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "35abab97-bf35-4766-9748-a1b78cddf303",
+      "name": "Rückmeldungen lesen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1456,
+        176
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "BOJBYDQEnI7uIpvW"
+        },
+        "returnAll": false,
+        "limit": 400,
+        "orderBy": true,
+        "orderByColumn": "createdAt",
+        "orderByDirection": "DESC"
+      },
+      "notes": "Dorians Klicks auf mehr davon und weniger davon, neueste zuerst.",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "9aa2b0d7-6cd0-4ae7-b801-3ddf7f4081ca",
+      "name": "Rückmeldungen einarbeiten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        176
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Hängt Dorians Klicks als Tendenz an den Auftrag an. Scheitert etwas, läuft der Auftrag unverändert weiter.\nconst a = $('Redaktionsauftrag bauen').first().json;\ntry {\n  const NL = String.fromCharCode(10);\n  const grenze = Date.now() - 45 * 86400000;\n  const gesehen = {};\n  const mehr = [];\n  const weniger = [];\n  for (const r of $input.all().map((i) => i.json)) {\n    if (!r || !r.link || !['mehr', 'weniger', 'neutral'].includes(r.wert)) continue;\n    if (gesehen[r.link]) continue;\n    gesehen[r.link] = true;\n    if (new Date(r.createdAt).getTime() < grenze) continue;\n    if (r.wert === 'mehr') mehr.push(r);\n    if (r.wert === 'weniger') weniger.push(r);\n  }\n  if (!mehr.length && !weniger.length) return [{ json: a }];\n  const zaehlen = (liste, feld) => {\n    const z = {};\n    liste.forEach((r) => { const k = String(r[feld] || '').trim(); if (k) z[k] = (z[k] || 0) + 1; });\n    return z;\n  };\n  const saldo = (feld) => {\n    const p = zaehlen(mehr, feld);\n    const m = zaehlen(weniger, feld);\n    const alle = {};\n    Object.keys(p).concat(Object.keys(m)).forEach((k) => { alle[k] = (p[k] || 0) - (m[k] || 0); });\n    return alle;\n  };\n  const zeile = (s, plus) => Object.keys(s).filter((k) => (plus ? s[k] > 0 : s[k] < 0)).sort((x, y) => Math.abs(s[y]) - Math.abs(s[x])).slice(0, 8).map((k) => k + ' (' + (s[k] > 0 ? '+' : '') + s[k] + ')').join(', ') || 'keine';\n  const titel = (liste) => liste.slice(0, 8).map((r) => r.titel).filter(Boolean).join(' | ') || 'keine';\n  const rub = saldo('rubrik');\n  const que = saldo('quelle');\n  const text = [\n    '',\n    '',\n    'RÜCKMELDUNGEN VON DORIAN (seine Klicks der letzten 45 Tage auf mehr davon und weniger davon)',\n    'Das ist eine Tendenz, kein Verbot und keine Quote. Ein einzelner Klick ändert wenig, mehrere in dieselbe Richtung zählen. Die Seite ueberblick mit dem Weltgeschehen bleibt davon völlig unberührt. Auf beruf und privat: Themen mit positivem Saldo dürfen etwas mehr Raum bekommen, Themen mit negativem Saldo etwas weniger. Kein Thema verschwindet ganz, und er will weiterhin überrascht werden.',\n    'Mehr davon, Rubriken: ' + zeile(rub, true),\n    'Weniger davon, Rubriken: ' + zeile(rub, false),\n    'Mehr davon, Quellen: ' + zeile(que, true),\n    'Weniger davon, Quellen: ' + zeile(que, false),\n    'Zuletzt mit mehr davon markiert: ' + titel(mehr),\n    'Zuletzt mit weniger davon markiert: ' + titel(weniger),\n  ].join(NL);\n  const kopie = JSON.parse(JSON.stringify(a));\n  kopie.body.messages[1].content += text;\n  kopie.rueckmeldungen = { mehr: mehr.length, weniger: weniger.length };\n  return [{ json: kopie }];\n} catch (e) {\n  return [{ json: a }];\n}"
+      },
+      "notes": "Je Link zählt nur der neueste Klick. Daraus entsteht ein Saldo je Rubrik und Quelle, der als Tendenz an den Auftrag gehängt wird."
+    },
+    {
+      "id": "a92eeea5-dc4d-4aaa-822b-99d6c1b95fe9",
+      "name": "Zahlen des Tages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        176
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Quelle: 05_Horizon/workflow/zahlen-des-tages.js\n// Zeigt nur Wechselkurse, die sich auffällig bewegt haben, höchstens zwei. An ruhigen Tagen bleibt die Liste leer.\n// Datenquelle: Frankfurter (Referenzkurse der EZB), kostenlos und ohne Schlüssel. Scheitert der Abruf, läuft die Ausgabe ohne Zahlen weiter.\nconst W = [\n  ['JPY', 'Yen', 2],\n  ['USD', 'US-Dollar', 4],\n  ['AUD', 'australische Dollar', 4],\n  ['THB', 'thailändische Baht', 2],\n  ['IDR', 'indonesische Rupiah', 0],\n];\nlet zahlen = [];\ntry {\n  const start = new Date(Date.now() - 50 * 86400000).toISOString().slice(0, 10);\n  const r = await this.helpers.httpRequest({ method: 'GET', url: 'https://api.frankfurter.dev/v1/' + start + '..?base=EUR&symbols=' + W.map((w) => w[0]).join(','), json: true, timeout: 12000 });\n  const tage = Object.keys((r && r.rates) || {}).sort();\n  const runden = (x) => Math.round(x * 100) / 100;\n  for (const [code, name, stellen] of W) {\n    const reihe = tage.map((t) => r.rates[t][code]).filter((v) => typeof v === 'number');\n    if (reihe.length < 10) continue;\n    const heute = reihe[reihe.length - 1];\n    const tag = (heute / reihe[reihe.length - 2] - 1) * 100;\n    const woche = (heute / reihe[reihe.length - 6] - 1) * 100;\n    const hoch = heute >= Math.max(...reihe);\n    const tief = heute <= Math.min(...reihe);\n    let grund = '';\n    if (hoch) grund = 'Höchster Stand seit ' + reihe.length + ' Handelstagen';\n    else if (tief) grund = 'Tiefster Stand seit ' + reihe.length + ' Handelstagen';\n    else if (Math.abs(tag) >= 0.7) grund = 'Deutliche Bewegung an einem Tag';\n    else if (Math.abs(woche) >= 1.8) grund = 'Deutliche Bewegung in einer Woche';\n    if (!grund) continue;\n    // Mehr Fremdwährung je Euro heißt: Der Euro ist dort mehr wert.\n    const richtung = woche >= 0 ? 'Der Euro ist dort gerade mehr wert als vor einer Woche.' : 'Der Euro ist dort gerade weniger wert als vor einer Woche.';\n    zahlen.push({ code, name, wert: heute, stellen, tag: runden(tag), woche: runden(woche), grund, richtung, stand: tage[tage.length - 1], staerke: Math.abs(tag) + Math.abs(woche) / 2 + (hoch || tief ? 1 : 0) });\n  }\n  zahlen.sort((a, b) => b.staerke - a.staerke);\n  zahlen = zahlen.slice(0, 2);\n} catch (e) {\n  zahlen = [];\n}\nreturn [{ json: { zahlen } }];"
+      },
+      "notes": "Nur auffällige Wechselkurse, höchstens zwei. Quelle des Codes: 05_Horizon/workflow/zahlen-des-tages.js",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "aafcecd0-57cf-4918-8234-e1147bf0f486",
+      "name": "Wetter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=9.99&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code,sunshine_duration&timezone=Europe%2FBerlin&forecast_days=3",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Jeden Morgen 05:40": {
+      "main": [
+        [
+          {
+            "node": "Ordner HORIZON sicherstellen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ordner HORIZON sicherstellen": {
+      "main": [
+        [
+          {
+            "node": "Quellen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quellen": {
+      "main": [
+        [
+          {
+            "node": "Feeds abrufen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Feeds abrufen": {
+      "main": [
+        [
+          {
+            "node": "Kandidaten bilden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kandidaten bilden": {
+      "main": [
+        [
+          {
+            "node": "Wetter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redaktion (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Folge zusammenstellen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio zusammenfuegen": {
+      "main": [
+        [
+          {
+            "node": "Folge in Nextcloud ablegen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Folge in Nextcloud ablegen": {
+      "main": [
+        [
+          {
+            "node": "Abspiel-Link erzeugen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abspiel-Link erzeugen": {
+      "main": [
+        [
+          {
+            "node": "Folge speichern",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Folge zusammenstellen": {
+      "main": [
+        [
+          {
+            "node": "Skript sprechen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skript sprechen": {
+      "main": [
+        [
+          {
+            "node": "Audio zusammenfuegen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Letzte Folgen lesen": {
+      "main": [
+        [
+          {
+            "node": "Redaktionsauftrag bauen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redaktionsauftrag bauen": {
+      "main": [
+        [
+          {
+            "node": "Rückmeldungen lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rückmeldungen lesen": {
+      "main": [
+        [
+          {
+            "node": "Rückmeldungen einarbeiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rückmeldungen einarbeiten": {
+      "main": [
+        [
+          {
+            "node": "Redaktion (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wetter": {
+      "main": [
+        [
+          {
+            "node": "Zahlen des Tages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zahlen des Tages": {
+      "main": [
+        [
+          {
+            "node": "Letzte Folgen lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "pinData": {}
+}
