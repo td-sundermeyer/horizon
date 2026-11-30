@@ -2,6 +2,8 @@
 
 **My personal morning briefing: news sources in, a three-page newspaper and a ten-minute podcast out. Built in n8n.**
 
+**[Open the demo issue](https://td-sundermeyer.github.io/horizon/)**: one real issue as a static page, with placeholder images and without audio.
+
 ![HORIZON, the job and tech page of one issue](docs/images/desktop-beruf.png)
 
 Every morning at 5:40 an n8n workflow reads about fifty RSS feeds, an AI editor picks around 25 stories for three pages (news, work, personal interests) and writes a podcast script. Text to speech turns it into an episode with chapter marks. The page and a private podcast feed are served from n8n.
@@ -48,7 +50,7 @@ flowchart LR
 - [page/](page/): the page template (one HTML file, data embedded as JSON), the code of the n8n node that serves page and feed, and a build script for a local preview.
 - [sample/episode.json](sample/episode.json): one real issue with placeholder images and no audio.
 
-Preview locally: `node page/build.mjs`, then open `out/index.html`.
+Preview locally: `node page/build.mjs`, then open `out/index.html`. The static demo for GitHub Pages: `node page/build-demo.mjs` writes `demo/`.
 
 ## Status
 
