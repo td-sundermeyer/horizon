@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3efe5">
+<title>HORIZON</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800|source-serif-4:400,600|jetbrains-mono:400,500&display=swap">
+<style>
+/* Hallmark · macrostructure: Zeitungstitelseite (bespoke) · genre: editorial · nav: Masthead · footer: Kolophon
+ * theme: HORIZON · paper oklch(96% 0.013 88) · accent oklch(45% 0.1 165) · Bricolage Grotesque + Source Serif 4 + JetBrains Mono
+ * pre-emit critique: P4 H5 E4 S5 R4 V4 */
+:root{
+  --paper:oklch(96% .013 88); --paper-2:oklch(92.5% .017 88); --paper-3:oklch(88% .02 88);
+  --ink:oklch(21% .02 165); --ink-2:oklch(40% .02 165); --ink-3:oklch(56% .015 165);
+  --rule:oklch(21% .02 165 / .18); --rule-strong:oklch(21% .02 165);
+  --accent:oklch(45% .1 165); --accent-soft:oklch(45% .1 165 / .1);
+  --accent-beruf:oklch(43% .12 255); --accent-privat:oklch(50% .115 45);
+  --stage:oklch(17% .025 165); --stage-2:oklch(25% .03 165); --on-stage:oklch(95% .012 88); --on-stage-2:oklch(95% .012 88 / .62); --glow:oklch(80% .14 165);
+  --font-display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-meta:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+  --ease-out:cubic-bezier(.16,1,.3,1); --dur:.18s; --radius:2px; --dock:4.25rem;
+}
+:root[data-t="dark"]{
+  --paper:oklch(18% .018 165); --paper-2:oklch(22.5% .022 165); --paper-3:oklch(32% .025 165);
+  --ink:oklch(93% .012 88); --ink-2:oklch(78% .014 88); --ink-3:oklch(62% .014 88);
+  --rule:oklch(93% .012 88 / .2); --rule-strong:oklch(93% .012 88 / .85);
+  --accent:oklch(76% .13 165); --accent-beruf:oklch(77% .1 250); --accent-privat:oklch(76% .11 55);
+  --stage:oklch(13% .02 165); --stage-2:oklch(27% .03 165);
+}
+@media (prefers-color-scheme:dark){:root:not([data-t="light"]){
+  --paper:oklch(18% .018 165); --paper-2:oklch(22.5% .022 165); --paper-3:oklch(32% .025 165);
+  --ink:oklch(93% .012 88); --ink-2:oklch(78% .014 88); --ink-3:oklch(62% .014 88);
+  --rule:oklch(93% .012 88 / .2); --rule-strong:oklch(93% .012 88 / .85);
+  --accent:oklch(76% .13 165); --accent-beruf:oklch(77% .1 250); --accent-privat:oklch(76% .11 55);
+  --stage:oklch(13% .02 165); --stage-2:oklch(27% .03 165);
+}}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;padding-bottom:calc(var(--dock) + var(--s6))}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--font-display);font-style:normal;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;overflow-wrap:anywhere;min-width:0}
+p{margin:0}
+.wrap{max-width:78rem;margin:0 auto;padding:0 var(--s5)}
+.meta{font-family:var(--font-meta);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+
+/* Masthead */
+.mast{padding-top:var(--s4)}
+.mast__top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule-strong)}
+.mast__name{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,9vw,6.2rem);letter-spacing:.02em;line-height:.9;text-align:center;padding:var(--s4) 0 var(--s3)}
+.mast__name span{color:var(--accent)}
+.mast__rule{height:5px;border-top:3px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+.wx b{font-weight:500;color:var(--ink)}
+.wx i{font-style:normal;color:var(--accent)}
+.thm{font-size:1rem;line-height:1;padding:0 0 0 var(--s2);color:var(--ink-2);vertical-align:-.1em}
+.thm:hover{color:var(--accent)}
+body[data-s="beruf"]{--accent:var(--accent-beruf)}
+body[data-s="privat"]{--accent:var(--accent-privat)}
+.mast__name a{text-decoration:none}
+/* Die drei Seiten */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule-strong)}
+.tabs a{min-width:0;text-decoration:none;padding:var(--s3) var(--s3);text-align:center;border-right:1px solid var(--rule);color:var(--ink-2);border-top:4px solid transparent;transition:background-color var(--dur) var(--ease-out)}
+.tabs a:last-child{border-right:0}
+.tabs a b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.05rem,2.4vw,1.45rem);letter-spacing:-.01em;white-space:nowrap}
+.tabs a small{display:block;font-family:var(--font-meta);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs a:hover{background:var(--paper-2);color:var(--ink)}
+.tabs a[data-s="beruf"]{border-top-color:var(--accent-beruf)}
+.tabs a[data-s="privat"]{border-top-color:var(--accent-privat)}
+.tabs a[data-s="start"]{border-top-color:var(--ink)}
+.tabs a[aria-current],.tabs a[aria-current]:hover{background:var(--accent);color:var(--paper);border-top-color:var(--accent)}
+.phead{padding:var(--s6) 0 var(--s5)}
+.phead h1{font-size:clamp(2.4rem,7vw,4.6rem);color:var(--accent)}
+.phead p{margin-top:var(--s3);font-size:1.15rem;color:var(--ink-2);max-width:60ch}
+.leer{padding:var(--s5) 0 var(--s7);color:var(--ink-2)}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}
+.door{display:block;min-width:0;text-decoration:none;border-top:6px solid var(--door);padding-top:var(--s4)}
+.door--beruf{--door:var(--accent-beruf)}
+.door--privat{--door:var(--accent-privat)}
+.door .meta{color:var(--door)}
+.door h3{font-size:clamp(1.9rem,4vw,2.9rem);color:var(--door);margin-top:var(--s1)}
+.door__sub{color:var(--ink-2);margin-top:var(--s2)}
+.door .pic{aspect-ratio:16/9;margin-top:var(--s4)}
+.door ol{list-style:none;margin:var(--s4) 0 0;padding:0}
+.door li{padding:var(--s3) 0;border-top:1px solid var(--rule);font-family:var(--font-display);font-weight:600;font-size:1.1rem;line-height:1.25}
+.door li .meta{display:block;margin-bottom:var(--s1)}
+.door__go{display:block;padding:var(--s4);margin-top:var(--s2);background:var(--door);font-family:var(--font-display);font-weight:600;white-space:nowrap;transition:background-color var(--dur) var(--ease-out)}
+.door .door__go{color:var(--paper)}
+.door:hover .door__go{background:var(--ink)}
+.days{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}
+.days::-webkit-scrollbar{display:none}
+.days a{flex:none;text-decoration:none;padding:var(--s3) var(--s4);white-space:nowrap;font-family:var(--font-meta);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-right:1px solid var(--rule)}
+.days a[aria-current]{color:var(--paper);background:var(--ink)}
+.days a:hover{color:var(--ink)}
+.days a[aria-current]:hover{color:var(--paper)}
+
+/* Aufmacher und Kurzfassung */
+.front{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:var(--s6);padding:var(--s6) 0 var(--s7)}
+.lead{min-width:0}
+.lead__img{aspect-ratio:16/9;background:var(--paper-2);overflow:hidden}
+.lead__img img{width:100%;height:100%;object-fit:cover}
+.lead h1{font-size:clamp(1.9rem,4.4vw,3.5rem);margin-top:var(--s4)}
+.lead__text{font-size:1.2rem;line-height:1.5;margin-top:var(--s4);max-width:62ch;color:var(--ink)}
+.brief{min-width:0;border-left:1px solid var(--rule);padding-left:var(--s6);display:flex;flex-direction:column}
+.brief h2{font-size:1.05rem;letter-spacing:.01em;padding-bottom:var(--s3);border-bottom:3px solid var(--rule-strong)}
+.brief ul{list-style:none;margin:0;padding:0}
+.brief li{border-bottom:1px solid var(--rule)}
+.brief li button{display:block;width:100%;text-align:left;padding:var(--s3) 0;font-family:var(--font-body);font-size:1.02rem;line-height:1.38}
+.brief li b{display:block;font-family:var(--font-display);font-weight:800;font-size:1.12rem;letter-spacing:-.01em;color:var(--accent)}
+.brief li button:hover b{text-decoration:underline;text-underline-offset:3px}
+.listen{padding:var(--s4) 0 var(--s2)}
+.listen button{display:flex;align-items:center;gap:var(--s3);width:100%;background:var(--ink);color:var(--paper);padding:var(--s4);border-radius:var(--radius);font-family:var(--font-display);font-weight:600;font-size:1.05rem;white-space:nowrap;transition:background-color var(--dur) var(--ease-out)}
+.listen button:hover{background:var(--accent)}
+.listen small{font-family:var(--font-meta);font-size:.72rem;letter-spacing:.06em;margin-left:auto;opacity:.75}
+.tri{width:0;height:0;border-style:solid;border-width:.45em 0 .45em .72em;border-color:transparent transparent transparent currentColor;flex:none}
+
+/* Zahlen des Tages */
+.zahlen{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:var(--s5) var(--s6);align-items:start;padding:var(--s5) 0;border-top:1px solid var(--rule-strong)}
+.zahlen__kopf{padding-top:.45rem;color:var(--accent)}
+.zahl{display:flex;gap:var(--s4);align-items:baseline;min-width:0}
+.zahl strong{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.zahl b{font-family:var(--font-display);font-weight:600;font-size:1rem}
+.zahl p{margin-top:var(--s1);font-size:.95rem;line-height:1.4;color:var(--ink-2);max-width:44ch}
+
+/* Abschnitte */
+.sec{padding:var(--s6) 0 var(--s7);border-top:3px solid var(--rule-strong)}
+.sec>h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:var(--s5)}
+.story h3{font-size:1.28rem;line-height:1.15}
+.story h3 a{text-decoration:none}
+.story h3 a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.story__text{margin-top:var(--s2);color:var(--ink-2);font-size:1rem}
+.story__why{margin-top:var(--s2);font-family:var(--font-display);font-size:.88rem;line-height:1.4;color:var(--ink-2)}
+.story__why b{color:var(--accent);font-weight:600}
+.story__foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s3)}
+.story__foot a{text-decoration:none;border-bottom:1px solid var(--rule);white-space:nowrap}
+.story__foot a:hover{color:var(--accent);border-color:var(--accent)}
+.fbs{display:inline-flex;gap:var(--s1);margin-left:auto}
+.fb{padding:.3rem .5rem;border:1px solid var(--rule);border-radius:var(--radius);color:var(--ink-3);white-space:nowrap;transition:background-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
+.fb:hover{color:var(--accent);border-color:var(--accent)}
+.fb[aria-pressed="true"],.fb[aria-pressed="true"]:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.hear{display:inline-flex;align-items:center;gap:var(--s2);color:var(--accent);white-space:nowrap}
+.hear:hover{color:var(--ink)}
+.tag{display:inline-block;margin-bottom:var(--s2);color:var(--accent)}
+.pic{background:var(--paper-2);overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic--empty{display:flex;align-items:flex-end;padding:var(--s3)}
+.pic--empty span{font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.02em;line-height:.95;color:var(--paper-3)}
+
+/* A: Zeitungsspalten */
+.cols{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.cols .story{padding:0 var(--s5);border-left:1px solid var(--rule)}
+.cols .story:first-child{padding-left:0;border-left:0}
+.cols .story:nth-child(3n+1){padding-left:0;border-left:0}
+.cols .story:nth-child(n+4){margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--rule)}
+.cols .pic{aspect-ratio:3/2;margin-bottom:var(--s3)}
+.solo .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s6);align-items:start}
+.solo .pic{aspect-ratio:3/2}
+.solo h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.solo .story__text{font-size:1.08rem}
+/* B: ein großes Stück, daneben eine Liste */
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s6)}
+.feat__main .pic{aspect-ratio:16/9;margin-bottom:var(--s4)}
+.feat__main h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.feat__main .story__text{font-size:1.08rem}
+.dense{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s6)}
+.dense .pic{aspect-ratio:1}
+.dense .pic--empty span{font-size:.8rem}
+.tipp{border-left:6px solid var(--accent);background:var(--paper-2);padding:var(--s5);margin-bottom:var(--s6)}
+.tipp .meta{color:var(--accent)}
+.tipp p{margin-top:var(--s2);font-size:1.12rem;max-width:70ch}
+.solo--more{margin-top:var(--s6);padding-top:var(--s6);border-top:1px solid var(--rule)}
+.feat__list .story,.dense .story{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--rule)}
+.feat__list .story:first-child,.dense .story:nth-child(-n+2){padding-top:0;border-top:0}
+.feat__list .pic{aspect-ratio:1}
+.feat__list .pic--empty span{font-size:.8rem}
+/* C: zwei oben, der Rest als Spalten */
+.duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--s6)}
+.duo .pic{aspect-ratio:3/2;margin-bottom:var(--s3)}
+.duo .story:first-child .pic{aspect-ratio:16/9}
+.duo .story:first-child h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.duo .story:first-child .story__text{font-size:1.08rem}
+.cols--more{margin-top:var(--s6);padding-top:var(--s6);border-top:1px solid var(--rule)}
+
+/* Heute entdeckt */
+.found{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--stage);color:var(--on-stage);margin:var(--s5) 0 var(--s7)}
+.found__body{padding:var(--s7) var(--s6)}
+.found .meta{color:var(--glow)}
+.found h2{font-size:clamp(1.6rem,3.2vw,2.5rem);margin-top:var(--s3)}
+.found p{margin-top:var(--s4);font-size:1.12rem;color:var(--on-stage);max-width:52ch}
+.found .story__foot a{border-color:var(--on-stage-2)}
+.found .story__foot a:hover{color:var(--glow);border-color:var(--glow)}
+.found .hear{color:var(--glow)}
+.found .pic{min-height:18rem;background:var(--stage-2)}
+
+/* Archiv und Kolophon */
+.arch ol{list-style:none;margin:0;padding:0}
+.arch li a{display:grid;grid-template-columns:9.5rem minmax(0,1fr) auto;gap:var(--s4);align-items:baseline;padding:var(--s3) 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.arch li a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.arch strong{font-family:var(--font-display);font-weight:600;font-size:1.1rem}
+.colo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);padding:var(--s5) 0 var(--s6);border-top:1px solid var(--rule-strong)}
+.colo p{font-family:var(--font-meta);font-size:.72rem;line-height:1.7;color:var(--ink-2)}
+details{margin-top:var(--s5)}
+summary{cursor:pointer;font-family:var(--font-display);font-weight:600}
+details p{margin-top:var(--s3);max-width:68ch;color:var(--ink-2)}
+.betrieb__wrap{overflow-x:auto;margin-top:var(--s3)}
+.betrieb table{border-collapse:collapse;font-family:var(--font-meta);font-size:.74rem;white-space:nowrap}
+.betrieb th,.betrieb td{text-align:left;padding:var(--s2) var(--s4) var(--s2) 0;border-bottom:1px solid var(--rule)}
+.betrieb th{color:var(--ink-3);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+
+/* Player */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--stage);color:var(--on-stage);border-top:1px solid var(--stage-2)}
+.dock__in{max-width:78rem;margin:0 auto;height:var(--dock);padding:0 var(--s5);display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,2fr) auto;gap:var(--s4);align-items:center}
+.dock__play{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--glow);color:var(--stage);display:grid;place-items:center}
+.dock__play:hover{background:var(--on-stage)}
+.dock__play[data-on] .tri{width:.8em;height:.9em;border:0;border-left:.28em solid currentColor;border-right:.28em solid currentColor}
+.dock__now{min-width:0}
+.dock__now b{display:block;font-family:var(--font-display);font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock__now span{display:block;font-family:var(--font-meta);font-size:.68rem;letter-spacing:.06em;color:var(--on-stage-2);white-space:nowrap}
+.bar{position:relative;height:2.75rem;cursor:pointer;touch-action:none}
+.bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--stage-2)}
+.bar__fill{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;background:var(--glow);width:0}
+.bar__tick{position:absolute;top:50%;width:2px;height:12px;margin-top:-6px;background:var(--stage)}
+.dock__ctl{display:flex;align-items:center;gap:var(--s3);font-family:var(--font-meta);font-size:.72rem;letter-spacing:.04em;color:var(--on-stage-2)}
+.dock__ctl button{padding:var(--s2);color:var(--on-stage);white-space:nowrap}
+.dock__ctl button:hover{color:var(--glow)}
+
+@media (max-width:900px){
+  .front{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .brief{border-left:0;padding-left:0}
+  .dense{grid-template-columns:minmax(0,1fr)}
+  .dense .story:nth-child(2){padding-top:var(--s4);border-top:1px solid var(--rule)}
+  .solo--more{margin-top:var(--s5);padding-top:var(--s5)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .cols .story,.cols .story:nth-child(n){padding:var(--s5) 0 0;margin-top:var(--s5);border-left:0;border-top:1px solid var(--rule)}
+  .cols .story:first-child{padding-top:0;margin-top:0;border-top:0}
+  .solo .story{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .feat{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .duo{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .cols--more{margin-top:var(--s5);padding-top:0;border-top:0}
+  .zahlen{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .zahlen__kopf{padding-top:0}
+  .zahl{flex-direction:column;gap:var(--s1)}
+  .doors{grid-template-columns:minmax(0,1fr);gap:var(--s7)}
+  .found{grid-template-columns:minmax(0,1fr)}
+  .found .pic{min-height:0;aspect-ratio:16/9;order:-1}
+  .found__body{padding:var(--s6) var(--s5)}
+  .colo{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .dock__in{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3)}
+  .bar{position:absolute;left:0;right:0;top:-1.4rem;height:2.75rem}
+}
+@media (max-width:560px){
+  .wrap{padding:0 var(--s4)}
+  body{font-size:1rem}
+  .lead__text{font-size:1.08rem}
+  .mast__top{flex-direction:column;gap:var(--s1)}
+  .tabs a{padding:var(--s3) var(--s1)}
+  .tabs a small{display:none}
+  .arch li a{grid-template-columns:minmax(0,1fr);gap:0}
+  .dock__in{padding:0 var(--s4)}
+  .dock__ctl .t{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="HORIZON: demo issue"><meta property="og:description" content="My morning briefing built in n8n: about fifty news feeds in, a three-page newspaper and a podcast out."><meta property="og:url" content="https://td-sundermeyer.github.io/horizon/"><meta property="og:image" content="https://td-sundermeyer.github.io/horizon/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><style>.dock,.fbs,.hear,.listen{display:none!important}body{padding-bottom:4rem!important}#demo-note{position:fixed;right:14px;bottom:14px;z-index:50;max-width:min(330px,calc(100vw - 28px));background:#111815;color:#f4f1e8;font:500 13px/1.45 "JetBrains Mono",ui-monospace,monospace;padding:9px 14px;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:left}#demo-note a{color:#3ed2a4}</style></head>
+<body>
+<div id="app"></div>
+<script id="d" type="application/json">{"base":"https://n8n.example.com/webhook/horizon-CHANGE-ME","fb":"https://n8n.example.com/webhook/horizon-CHANGE-ME-fb","stand":{},"gemerkt":[],"folgen":[{"datum":"2026-10-12","titel":"Stromsteuer, KI-Agenten, Japan-Alltag","dauer":591,"st":{"m":25,"w":1135,"z":8105,"ti":15420,"to":5485,"qo":48,"qn":50,"leer":["OpenAI News","Google AI Blog","Reddit LocalLLaMA","Schengen Visa News","Nippon.com","Nikkei Asia","Kosmo Foto","EMULSIVE","Adventure Bike Rider","ADVrider","Stronger by Science"]}}],"aktuell":{"datum":"2026-10-12","titel":"Stromsteuer, KI-Agenten, Japan-Alltag","audio":"","dauer":591,"nr":1,"erzeugt":"12.10., 18:15 Uhr","f":{"datum":"2026-10-12","wochentag":"Montag","titel":"Stromsteuer, KI-Agenten, Japan-Alltag","wetter":"Hamburg heute: 7 bis 14 Grad, Regenmenge 0 mm, Regenwahrscheinlichkeit 11 Prozent, Wind bis 12 km/h, Sonnenstunden 9.","wetterDaten":{"tag":"Mo","min":7,"max":14,"regen":0,"wahrsch":11,"wind":12,"sonne":9,"kurz":"trocken und sonnig","motorrad":true,"foto":true,"tage":[{"tag":"Mo","min":7,"max":14,"regen":0,"wahrsch":11,"wind":12,"sonne":9,"kurz":"trocken und sonnig","motorrad":true,"foto":true},{"tag":"Di","min":8,"max":15,"regen":2.2,"wahrsch":27,"wind":16,"sonne":0,"kurz":"Regen wahrscheinlich","motorrad":false,"foto":false},{"tag":"Mi","min":9,"max":15,"regen":0,"wahrsch":33,"wind":15,"sonne":10,"kurz":"trocken und sonnig","motorrad":true,"foto":true}]},"kurz":[{"stichwort":"Stromsteuer","satz":"CDU will die Stromsteuer für alle auf EU-Minimum senken.","m":0},{"stichwort":"Ukraine","satz":"Russland bestätigt Trumps angekündigte Energie-Waffenruhe nicht.","m":2},{"stichwort":"Nahost","satz":"Huthi greifen erneut saudische Flughäfen und Energieanlagen an.","m":3}],"ueberblick":["In Deutschland sorgt der Rückzug von Bärbel Bas für personelle und politische Bewegung, während die CDU eine Senkung der Stromsteuer für alle ankündigt.","International bleiben die Kriege und Krisen bestimmend: Im Ukraine-Krieg gibt es keine bestätigte Energie-Waffenruhe, und im Nahen Osten eskalieren die Huthi-Angriffe auf Saudi-Arabien weiter.","In Europa und Asien prägen Sicherheitsfragen, Cyberangriffe und Militärmanöver den Tag."],"meldungen":[{"seite":"ueberblick","block":"A","rubrik":"Deutschland","ueberschrift":"CDU kündigt Senkung der Stromsteuer für alle an","text":"Bundeskanzler Merz hat nach einer Klausurtagung des CDU-Präsidiums angekündigt, die Stromsteuer für Unternehmen und Privatleute auf das europäische Minimum zu senken. Finanziert werden soll das laut CDU aus Spielräumen im Haushalt. Damit setzt die Union ein wirtschafts- und verbraucherpolitisch gut sichtbares Signal.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon3/1200/750","quellen":[{"titel":"Nach Klausurtagung des Präsidiums - CDU will Stromsteuer 'für alle' auf europäisches Minimum absenken","link":"https://www.deutschlandfunk.de/cdu-will-stromsteuer-fuer-alle-auf-europaeisches-minimum-absenken-100.html","quelle":"Deutschlandfunk","zeit":"2026-10-12T15:58:08.000Z","bild":""}]},{"seite":"ueberblick","block":"A","rubrik":"Deutschland","ueberschrift":"Nach Bas-Rückzug rückt Schweitzer ins Arbeitsministerium","text":"Nach dem Rücktritt von Bärbel Bas als Arbeitsministerin und SPD-Co-Vorsitzende soll der frühere rheinland-pfälzische Ministerpräsident Schweitzer das Arbeitsministerium übernehmen. Parallel kündigte SPD-Chef Klingbeil an, die gesamte Parteiführung um den Jahreswechsel neu wählen zu lassen. Der Rückzug von Bas löst damit sowohl einen Regierungswechsel als auch eine Neuordnung in der SPD aus.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon4/1200/750","quellen":[{"titel":"Nachfolger von Bärbel Bas - Ehemaliger Ministerpräsident Schweitzer soll neuer Bundesarbeitsminister werden","link":"https://www.deutschlandfunk.de/ehemaliger-ministerpraesident-schweitzer-soll-neuer-bundesarbeitsminister-werden-100.html","quelle":"Deutschlandfunk","zeit":"2026-10-12T15:58:08.000Z","bild":""},{"titel":"Nach Bas' Rückzug - Klingbeil kündigt Neuwahl der SPD-Führung an - Schwesig äußert sich nicht zu möglicher Kandidatur","link":"https://www.deutschlandfunk.de/klingbeil-kuendigt-neuwahl-der-spd-fuehrung-an-schwesig-aeussert-sich-nicht-zu-moeglicher-kandidatur-100.html","quelle":"Deutschlandfunk","zeit":"2026-10-12T15:58:08.000Z","bild":""}]},{"seite":"ueberblick","block":"A","rubrik":"Konflikte","ueberschrift":"Keine bestätigte Energie-Waffenruhe im Ukraine-Krieg","text":"Die von US-Präsident Trump angekündigte Feuerpause für Angriffe auf Energieanlagen ist weiterhin unklar. Russland bestätigte eine solche Vereinbarung nicht, und laut Berichten gehen die Angriffe auf die ukrainische Energieinfrastruktur weiter. Damit bleibt offen, ob es überhaupt eine belastbare Verständigung gibt.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon5/1200/750","quellen":[{"titel":"Ukraine-Krieg - Russland bestätigt von Trump angekündigte Waffenruhe nicht","link":"https://www.deutschlandfunk.de/russland-bestaetigt-von-trump-angekuendigte-waffenruhe-nicht-102.html","quelle":"Deutschlandfunk","zeit":"2026-10-12T15:58:08.000Z","bild":""},{"titel":"Krieg gegen die Ukraine: Von \"Energie-Waffenruhe\" keine Spur","link":"https://www.tagesschau.de/ausland/europa/ukraine-energie-waffenruhe-100.html","quelle":"Tagesschau","zeit":"2026-10-12T14:44:12.000Z","bild":""}]},{"seite":"ueberblick","block":"A","rubrik":"Konflikte","ueberschrift":"Huthi greifen erneut Ziele in Saudi-Arabien an","text":"Die Huthi-Miliz aus dem Jemen hat erneut Flughäfen in Saudi-Arabien angegriffen, darunter den Flughafen in Riad. Auch Energieanlagen wurden wieder getroffen. Iran bietet nun Vermittlungsgespräche an, während die Lage im Nahen Osten weiter eskaliert.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon6/1200/750","quellen":[{"titel":"Huthi-Miliz greift erneut Flughäfen in Saudi-Arabien an","link":"https://www.tagesschau.de/ausland/asien/saudi-arabien-huthis-flughafen-100.html","quelle":"Tagesschau","zeit":"2026-10-12T14:32:20.000Z","bild":""}]},{"seite":"ueberblick","block":"A","rubrik":"Europa","ueberschrift":"Cyberangriff legt Kühlanlagen in französischen Supermärkten lahm","text":"Nach einer Cyberattacke mussten hunderte französische Supermärkte Gefrierware entsorgen. Die Angreifer stellten die Kühlanlagen in der Nacht auf 50 Grad. Der Fall zeigt sehr konkret, wie digitale Angriffe sofort physische und wirtschaftliche Schäden auslösen können.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon7/1200/750","quellen":[{"titel":"Frankreich - Nach Cyberattacke: Hunderte Supermärkte müssen Gefrierware entsorgen","link":"https://www.deutschlandfunk.de/nach-cyberattacke-hunderte-supermaerkte-muessen-gefrierware-entsorgen-102.html","quelle":"Deutschlandfunk","zeit":"2026-10-12T15:58:08.000Z","bild":""}]},{"seite":"ueberblick","block":"A","rubrik":"Asien","ueberschrift":"Taiwan beobachtet chinesische Live-Feuer-Übungen","text":"Taiwan beobachtet nach eigenen Angaben eine Serie chinesischer Live-Feuer-Manöver genau. Die Übungen finden laut Mitteilungen die ganze Woche statt, das nächstgelegene Gebiet liegt vor der chinesischen Provinz Zhejiang. Die Manöver erhöhen den militärischen Druck in der Region weiter.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon8/1200/750","quellen":[{"titel":"Taiwan says it is closely monitoring a series of Chinese live-fire drills","link":"https://www.japantimes.co.jp/news/2026/10/12/asia-pacific/taiwan-monitoring-china-drills/","quelle":"Japan Times","zeit":"2026-10-12T08:09:00.000Z","bild":""}]},{"seite":"ueberblick","block":"A","rubrik":"Gesellschaft","ueberschrift":"Wirtschaftsnobelpreis geht an Hall und Woodford","text":"Der diesjährige Wirtschaftsnobelpreis geht an die US-Ökonomen Robert E. Hall und Michael Woodford. Ausgezeichnet werden sie für die mikroökonomischen Grundlagen makroökonomischer Stabilisierung. Gewürdigt wird damit Forschung, die stark auf das Verständnis staatlicher Eingriffe und Geldpolitik wirkt.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon9/1200/750","quellen":[{"titel":"Stockholm - US-Ökonomen Robert E. Hall und Michael Woodford erhalten den sogenannten Wirtschaftsnobelpreis","link":"https://www.deutschlandfunk.de/us-oekonomen-robert-e-hall-und-michael-woodford-erhalten-den-sogenannten-wirtschaftsnobelpreis-100.html","quelle":"Deutschlandfunk","zeit":"2026-10-12T15:58:08.000Z","bild":""},{"titel":"Wie staatliche Eingriffe doch funktionieren können","link":"https://www.tagesschau.de/wirtschaft/weltwirtschaft/nobelpreis-wirtschaft-hall-woodford-100.html","quelle":"Tagesschau","zeit":"2026-10-12T14:43:53.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"KI-Werkzeuge","ueberschrift":"KI-Agenten arbeiten oft besser mit geleertem Verlauf","text":"Microsoft-Forscher beschreiben, dass autonome KI-Agenten durch lange Chat-Verläufe in schlechten Lösungswegen feststecken können. Ihre Methode \"Fork-and-Flush\" löscht den Gesprächsverlauf, behält aber den Arbeitsbereich und erzielt laut Studie deutlich bessere Ergebnisse bei gleichem Rechenbudget. Die praktische Pointe ist simpel: Weniger Kontext kann bei Agenten mehr Leistung bringen.","warum":"Das ist direkt relevant für eigene Agenten- und Automatisierungs-Workflows, bei denen lange Kontexte oft unbemerkt Qualität kosten.","top":true,"update":false,"bild":"https://picsum.photos/seed/horizon10/1200/750","quellen":[{"titel":"Fork-and-Flush: KI-Agenten arbeiten besser, wenn man ihren Chat-Verlauf löscht","link":"https://the-decoder.de/fork-and-flush-ki-agenten-arbeiten-besser-wenn-man-ihren-chat-verlauf-loescht/","quelle":"The Decoder","zeit":"2026-10-12T14:20:00.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"KI-Modelle","ueberschrift":"Deepmind-System löst jahrzehntealte Mathe-Probleme","text":"Google Deepminds AlphaProof Nexus hat laut einer in Science veröffentlichten Studie Dutzende offene Mathematikprobleme gelöst. Darunter sind neun Erdős-Probleme, von denen zwei seit 56 Jahren offen waren. Bemerkenswert ist auch, dass Deepmind die Ergebnisse vorab begutachten ließ.","warum":"Das zeigt, wie weit spezialisierte KI-Systeme bei komplexem Schlussfolgern inzwischen kommen, auch wenn der direkte Nutzwert im Alltag noch begrenzt ist.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon11/1200/750","quellen":[{"titel":"Google Deepminds AlphaProof Nexus löst selbstständig jahrzehntealte Mathe-Probleme","link":"https://the-decoder.de/google-deepminds-alphaproof-nexus-loest-selbststaendig-jahrzehntealte-mathe-probleme/","quelle":"The Decoder","zeit":"2026-10-12T08:45:42.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"Wirtschaft","ueberschrift":"Microsoft setzt ab 2027 massiv auf eigenen KI-Chip","text":"Microsoft will den Azure-Maia-Chip ab 2027 zum Hauptsystem für KI-Inferenz machen und im Gigawatt-Maßstab einsetzen. Der kommende Maia 300 soll 40 Prozent mehr Token pro Megawatt liefern als führende GPUs. Satya Nadella nennt das die größte Wette des Konzerns auf eigenes Silizium.","warum":"Für lokale und gehostete KI zählt am Ende nicht nur Modellqualität, sondern auch, wie günstig und effizient Inferenz wird.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon12/1200/750","quellen":[{"titel":"Microsoft will neuen KI-Chip Maia 300 ab 2027 im Gigawatt-Maßstab einsetzen","link":"https://the-decoder.de/microsoft-will-neuen-ki-chip-maia-300-ab-2027-im-gigawatt-massstab-einsetzen/","quelle":"The Decoder","zeit":"2026-10-12T14:59:03.000Z","bild":""},{"titel":"Satya Nadella will „Notbremse“, um KI abschalten zu können","link":"https://www.heise.de/news/Microsoft-Chef-will-Notbremse-fuer-kuenstliche-Intelligenz-11483617.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag","quelle":"heise online","zeit":"2026-10-12T13:58:00.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"KI-Werkzeuge","ueberschrift":"Agentenschwärme bringen oft wenig Zusatznutzen","text":"Laut einer Analyse von Vals AI liefern Teams aus mehreren KI-Agenten meist kaum bessere Ergebnisse als ein einzelner Agent. Gleichzeitig steigen die Kosten teils auf das Fünffache. Auch Daten von Anthropic deuten darauf hin, dass die Qualität ab etwa zehn Agenten stagniert.","warum":"Das ist eine nützliche Gegenposition zum aktuellen Agenten-Hype und hilft beim schlanken Design eigener Systeme.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon13/1200/750","quellen":[{"titel":"Mehr Agenten, wenig Mehrwert: KI-Agentenschwärme kosten mehr und bringen kaum bessere Ergebnisse","link":"https://the-decoder.de/mehr-agenten-wenig-mehrwert-ki-agentenschwaerme-kosten-mehr-und-bringen-kaum-bessere-ergebnisse/","quelle":"The Decoder","zeit":"2026-10-11T15:19:26.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"Automatisierung","ueberschrift":"Python 3.15 ist in GitHub Actions angekommen","text":"Python 3.15.0 wurde zu actions/python-versions hinzugefügt. Damit lässt sich die stabile Version jetzt in GitHub-Actions-Workflows für Tests einbinden. Für Entwickler ist das ein kleines, aber sofort nutzbares Infrastruktur-Update.","warum":"Wenn du eigene Automatisierungen, Skripte oder Self-Hosted-Projekte pflegst, kannst du neue Python-Versionen früh im CI testen.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon14/1200/750","quellen":[{"titel":"Python 3.15.0 added to actions/python-versions","link":"https://simonwillison.net/2026/Oct/10/python-actions/","quelle":"Simon Willison","zeit":"2026-10-10T23:58:04.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"KI in Unternehmen","ueberschrift":"USA geben britischem KI-Sicherheitsinstitut wieder Modellzugang","text":"Das Weiße Haus hat seine Entscheidung revidiert und dem britischen AI Security Institute wieder Vorabzugang zu neuen Modellen von Anthropic, Google Deepmind und OpenAI eingeräumt. Zuvor hatte die Trump-Regierung Unternehmen aufgefordert, Modelle nicht mehr mit der britischen Behörde zu teilen. Der Schritt zeigt, wie stark KI-Sicherheit inzwischen auch diplomatisch verhandelt wird.","warum":"Für den professionellen Einsatz von KI wird wichtiger, wer Modelle vorab prüfen darf und nach welchen Regeln das geschieht.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon15/1200/750","quellen":[{"titel":"Weißes Haus macht Kehrtwende und gewährt britischem KI-Sicherheitsinstitut wieder Zugang zu neuen Modellen","link":"https://the-decoder.de/weisses-haus-macht-kehrtwende-und-gewaehrt-britischem-ki-sicherheitsinstitut-wieder-zugang-zu-neuen-modellen/","quelle":"The Decoder","zeit":"2026-10-12T13:13:44.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"Wirtschaft","ueberschrift":"EU deckelt chinesische Hybridauto-Importe","text":"Die EU begrenzt chinesische Hybridauto-Importe auf 350.000 Fahrzeuge pro Jahr. Hintergrund ist, dass viele Hersteller trotz bestehender EU-Zölle auf Elektroautos ihre Exporte von Hybridfahrzeugen gesteigert hatten. Die Maßnahme zeigt, wie Handelskonflikte sich auf Ausweichstrategien der Industrie auswirken.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon16/1200/750","quellen":[{"titel":"EU begrenzt chinesische Hybridauto-Importe auf 350.000 pro Jahr","link":"https://www.tagesschau.de/wirtschaft/weltwirtschaft/eu-china-hybridautos-102.html","quelle":"Tagesschau Wirtschaft","zeit":"2026-10-12T11:38:03.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"Wirtschaft","ueberschrift":"Weitere PFAS-Produkte in der EU verboten","text":"In der EU ist eine weitere Stufe des PFAS-Verbots in Kraft getreten. Die sogenannten Ewigkeitschemikalien stecken unter anderem in Bekleidung, Cremes oder Fast-Food-Kartons und stehen im Verdacht, den Körper zu schädigen. Das Verbot betrifft damit erneut Materialien und Lieferketten in vielen Branchen.","warum":"Solche Regulierung wirkt oft direkt auf Produktentwicklung, Beschaffung und Prozesse in Unternehmen.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon17/1200/750","quellen":[{"titel":"Weitere Stufe des PFAS-Verbots in Kraft getreten","link":"https://www.tagesschau.de/wirtschaft/verbraucher/ewigkeitschemikalien-pfas-verbot-100.html","quelle":"Tagesschau Wirtschaft","zeit":"2026-10-12T11:05:06.000Z","bild":""}]},{"seite":"beruf","block":"B","rubrik":"Logistik","ueberschrift":"Neue Preisobergrenzen für Briefe und Pakete geplant","text":"Für Briefe und Pakete sind neue Preisobergrenzen geplant. Laut Bundesnetzagentur könnte der Standardbrief 2027 auf 1,14 Euro steigen, auch bei Paketen sind höhere Preise möglich. Das ist ein kleiner, aber spürbarer Faktor für Versand, Dokumentenprozesse und E-Commerce.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon18/1200/750","quellen":[{"titel":"Postversand: Neue Preisobergrenzen für Briefe und Pakete geplant","link":"https://logistik-heute.de/news/postversand-neue-preisobergrenzen-fuer-briefe-und-pakete-geplant-288361.html","quelle":"Logistik Heute","zeit":"2026-10-12T11:40:00.000Z","bild":""},{"titel":"Briefporto 2027: Standardbrief könnte 1,14 Euro kosten","link":"https://www.tagesschau.de/wirtschaft/verbraucher/deutsche-post-preisanpassung-entwurf-bundesnetzagentur-100.html","quelle":"Tagesschau Wirtschaft","zeit":"2026-10-12T09:54:11.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Japan","ueberschrift":"Japans Kreuzfahrtbranche wirbt mit kurzen und günstigeren Reisen","text":"Japanische Kreuzfahrtanbieter setzen stärker auf kürzere und günstigere Reisen, um jüngere Menschen anzusprechen. Neue Schiffe sollen Reisen innerhalb Japans anbieten, die weniger kosten und auch ohne langen Urlaub buchbar sind. Das verändert ein Segment, das bisher eher auf ältere und wohlhabendere Kundschaft zielte.","warum":"Spannend als Blick auf Japans Alltag und Reisekultur jenseits der üblichen Fernreisebilder.","top":true,"update":false,"bild":"https://picsum.photos/seed/horizon19/1200/750","quellen":[{"titel":"Japanische Kreuzfahrtbranche zielt mit kurzen und günstigeren Reisen auf junge Menschen ab","link":"https://sumikai.com/nachrichten-aus-japan/japanische-kreuzfahrtbranche-zielt-mit-kurzen-und-guenstigeren-reisen-auf-junge-menschen-ab-381545/","quelle":"Sumikai","zeit":"2026-10-12T14:31:00.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Fotografie","ueberschrift":"Ricoh registriert offenbar eine neue GR-Kamera","text":"In China wurde eine neue Ricoh-Kamera registriert, die auf eine nächste GR hindeuten könnte. Konkrete technische Details nennt die Registrierung noch nicht. Trotzdem verdichtet sich damit das Signal, dass Ricoh die kompakte Street-Foto-Reihe weiterführt.","warum":"Für jemanden, der bewusst fotografieren lernen will, sind kleine, fokussierte Kameras oft interessanter als reine Datenblatt-Monster.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon20/1200/750","quellen":[{"titel":"Ricoh GR IVx? Neue Kamera in China registriert","link":"https://www.photografix-magazin.de/ricoh-gr-ivx-neue-kamera-in-china-registriert/","quelle":"Photografix","zeit":"2026-10-12T15:49:09.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Fotografie","ueberschrift":"Google startet kostenloses Prüfwerkzeug für KI-Wasserzeichen","text":"Google hat mit SynthID Detector ein kostenloses Tool veröffentlicht, das nach einem zunehmend verbreiteten KI-Wasserzeichen suchen kann. Die Quelle betont zugleich, dass das Werkzeug Grenzen hat. Trotzdem ist es ein wichtiger Baustein in der Frage, wie sich echte und generierte Bilder künftig unterscheiden lassen.","warum":"Gerade für Fotografie wird die Frage nach Herkunft und Echtheit von Bildern immer wichtiger.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon21/1200/750","quellen":[{"titel":"Google releases a free tool to check for an increasingly common AI watermark","link":"https://www.dpreview.com/news/google-free-synthid-detector-released-public-ai-images/","quelle":"DPReview","zeit":"2026-10-10T01:52:49.000Z","bild":""},{"titel":"Apple, Content Authenticity, and the War to Prove What's Real","link":"https://petapixel.com/2026/10/12/apple-content-authenticity-and-the-war-to-prove-whats-real/","quelle":"PetaPixel","zeit":"2026-10-12T14:01:37.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Fotografie","ueberschrift":"Nikon-Wettbewerb aberkennt Preis wegen generativer KI","text":"Bei einem Nikon-Wettbewerb wurde einem Beitrag der erste Platz aberkannt. Hintergrund ist ein Skandal um generative KI in der Einreichung. Der Fall zeigt, wie stark Fotowettbewerbe inzwischen mit Fragen nach Authentizität und Regeln ringen.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon22/1200/750","quellen":[{"titel":"Generative AI scandal has come to one of Nikon’s competitions","link":"https://www.dpreview.com/news/generative-ai-scandal-has-come-to-one-of-nikons-competitions/","quelle":"DPReview","zeit":"2026-10-10T02:37:53.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Analog","ueberschrift":"Halbformat als Brücke zwischen digital und Film","text":"Ein Beitrag über die Olympus Pen D beschreibt Halbformat-Fotografie als Verbindung zwischen digitalem und analogem Denken. Im Mittelpunkt steht weniger Technik als die veränderte Herangehensweise beim Fotografieren. Gerade deshalb ist das Stück eher Inspiration als Ausrüstungsnachricht.","warum":"Passt gut zu deinem Interesse, Fotografie wirklich zu lernen statt nur Kameras zu sammeln.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon23/1200/750","quellen":[{"titel":"Olympus Pen D From , Digital Street to Half-Frame","link":"https://www.35mmc.com/12/10/2026/olympus-pen-d-from-digital-street-to-half-frame/","quelle":"35mmc","zeit":"2026-10-12T09:00:07.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Motorrad","ueberschrift":"BMW teasert kleine F 450 RR neben der F 450 GS","text":"BMW hat eine F 450 RR als mögliche kleine Sportmaschine angeteasert. Parallel gibt es neue Details zur F 450 GS auf der leichten Zweizylinder-Plattform. Das deutet darauf hin, dass BMW das Einstiegssegment breiter und ernster besetzen will.","warum":"Interessant für den Markt günstigerer und leichterer Motorräder, der auch bei Reise- und Alltagsbikes Bewegung bringt.","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon24/1200/750","quellen":[{"titel":"BMW Just Teased An F 450 RR Entry-Level Sportbike","link":"https://www.rideapart.com/news/811444/bmw-teases-f450-rr-sportbike-ahead-of-debut/","quelle":"RideApart","zeit":"2026-10-12T11:29:00.000Z","bild":""},{"titel":"BMW Announces US Pricing And More Details On The 2027 F 450 GS","link":"https://www.advpulse.com/adv-news/bmw-announces-us-pricing-and-more-details-on-the-2027-f-450-gs/","quelle":"ADV Pulse","zeit":"2026-10-10T19:51:40.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Japan","ueberschrift":"Tomoka Nishiyama erreicht als erste Frau Japans Shogi-Profiränge","text":"Tomoka Nishiyama hat als erste Frau die Voraussetzungen erfüllt, in die regulären Profiränge des Shogi aufgenommen zu werden. Möglich wurde das nach ihrem fünften Gewinn des Hakurei-Titels. Das ist ein bemerkenswerter Schritt in einer traditionsreichen japanischen Denksportwelt.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon25/1200/750","quellen":[{"titel":"Tomoka Nishiyama schafft als erste Frau den Sprung in Japans Shogi-Profiränge","link":"https://sumikai.com/nachrichten-aus-japan/tomoka-nishiyama-schafft-als-erste-frau-den-sprung-in-japans-shogi-profiraenge-381535/","quelle":"Sumikai","zeit":"2026-10-12T10:55:00.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Wissenschaft","ueberschrift":"Junger Planet könnte Ausbrüche seines Sterns selbst auslösen","text":"Messungen am System HIP 67522 deuten darauf hin, dass ein junger Gasplanet die Ausbrüche seines Sterns selbst anstoßen könnte. Die magnetische Wechselwirkung könnte zugleich den Verlust seiner Atmosphäre beschleunigen. Das wäre ein ungewöhnlich direkter Einfluss eines Planeten auf seinen Stern.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon26/1200/750","quellen":[{"titel":"Kann ein Planet seinen eigenen Stern zum Ausbruch bringen?","link":"https://www.scinexx.de/news/kosmos/kann-ein-planet-seinen-eigenen-stern-zum-ausbruch-bringen/","quelle":"scinexx","zeit":"2026-10-12T12:42:00.000Z","bild":""}]},{"seite":"privat","block":"C","rubrik":"Fußball","ueberschrift":"Skhiri-Ausfall trifft Kölns Mittelfeld hart","text":"Nach dem Derby richtet sich der Blick in Köln auch auf den verletzten Ellyes Skhiri. Der kicker schreibt, dass der Ausfall lange dauern wird und nun vor allem ein bestimmtes Duo gefordert ist. Für Form, Rollen und mögliche Aufstellungen ist das eine relevante Personalie.","warum":"","top":false,"update":false,"bild":"https://picsum.photos/seed/horizon27/1200/750","quellen":[{"titel":"Die Folgen des Skhiri-Ausfalls für Kölns Mittelfeld","link":"https://www.kicker.de/die-folgen-des-skhiri-ausfalls-fuer-koelns-mittelfeld-1260539/artikel#omrss","quelle":"kicker Bundesliga","zeit":"2026-10-12T12:49:44.000Z","bild":""}]}],"entdeckt":{"rubrik":"Entdeckung","ueberschrift":"Ein makedonisches Grab mit fast unberührten Fresken","text":"Unter einem zwölf Meter hohen Grabhügel in Griechenland liegt das makedonische Grab von Agios Athanasios. Grabplünderer nahmen einst das Gold mit, ließen aber die rund 2400 Jahre alten Fresken nahezu unberührt zurück. Gerade dieser Zufall macht den Ort heute so faszinierend.","bild":"https://picsum.photos/seed/horizonx/1200/900","quellen":[{"titel":"Macedonian Tomb of Agios Athanasios in Agios Athanasios, Greece","link":"https://www.atlasobscura.com/places/macedonian-tomb-of-agios-athanasios","quelle":"Atlas Obscura","zeit":"2026-10-12T16:00:00.000Z","bild":""}]},"tipp":{"text":"Wenn du heute mit Agenten oder langen Prompts arbeitest, probier eine einfache Variante von Fork-and-Flush aus. Lass den Agenten Zwischenergebnisse in einer Datei oder Struktur sichern und starte dann mit leerem Chat-Kontext neu. So trennst du Gedächtnis von Ballast.","quellen":[{"titel":"Fork-and-Flush: KI-Agenten arbeiten besser, wenn man ihren Chat-Verlauf löscht","link":"https://the-decoder.de/fork-and-flush-ki-agenten-arbeiten-besser-wenn-man-ihren-chat-verlauf-loescht/","quelle":"The Decoder","zeit":"2026-10-12T14:20:00.000Z","bild":"https://the-decoder.de/wp-content/uploads/2026/10/fork_flush.png"}]},"zeichen":8105,"woerter":1135,"jeSeite":{"ueberblick":7,"beruf":9,"privat":9},"quellenstatus":[{"quelle":"Tagesschau","ok":true,"roh":68,"artikel":53,"bilder":50},{"quelle":"Deutschlandfunk","ok":true,"roh":40,"artikel":40,"bilder":40},{"quelle":"Spiegel","ok":true,"roh":22,"artikel":16,"bilder":16},{"quelle":"BBC World","ok":true,"roh":26,"artikel":25,"bilder":25},{"quelle":"Guardian World","ok":true,"roh":45,"artikel":30,"bilder":30},{"quelle":"Tagesschau Wirtschaft","ok":true,"roh":19,"artikel":9,"bilder":9},{"quelle":"FAZ Wirtschaft","ok":true,"roh":52,"artikel":19,"bilder":19},{"quelle":"Spiegel Wirtschaft","ok":true,"roh":20,"artikel":13,"bilder":13},{"quelle":"Logistik Heute","ok":true,"roh":20,"artikel":20,"bilder":0},{"quelle":"The Decoder","ok":true,"roh":10,"artikel":10,"bilder":10},{"quelle":"OpenAI News","ok":true,"roh":1287,"artikel":0,"bilder":0},{"quelle":"Google AI Blog","ok":true,"roh":20,"artikel":0,"bilder":0},{"quelle":"Simon Willison","ok":true,"roh":30,"artikel":2,"bilder":0},{"quelle":"n8n Blog","ok":true,"roh":15,"artikel":1,"bilder":1},{"quelle":"MIT Technology Review","ok":true,"roh":10,"artikel":3,"bilder":2},{"quelle":"Reddit LocalLLaMA","ok":false,"artikel":0},{"quelle":"Hacker News","ok":true,"roh":8,"artikel":8,"bilder":0},{"quelle":"heise online","ok":true,"roh":150,"artikel":56,"bilder":52},{"quelle":"t3n","ok":true,"roh":20,"artikel":20,"bilder":20},{"quelle":"Ars Technica","ok":true,"roh":20,"artikel":5,"bilder":5},{"quelle":"Schengen Visa News","ok":true,"roh":10,"artikel":0,"bilder":0},{"quelle":"Japan Times","ok":true,"roh":30,"artikel":30,"bilder":30},{"quelle":"Nippon.com","ok":true,"roh":20,"artikel":0,"bilder":0},{"quelle":"Japan Today","ok":true,"roh":30,"artikel":30,"bilder":0},{"quelle":"Sumikai","ok":true,"roh":30,"artikel":30,"bilder":30},{"quelle":"SoraNews24","ok":true,"roh":20,"artikel":11,"bilder":11},{"quelle":"Nikkei Asia","ok":true,"roh":50,"artikel":0,"bilder":0},{"quelle":"South China Morning Post","ok":true,"roh":50,"artikel":50,"bilder":50},{"quelle":"DPReview","ok":true,"roh":30,"artikel":4,"bilder":3},{"quelle":"PetaPixel","ok":true,"roh":20,"artikel":16,"bilder":0},{"quelle":"Photografix","ok":true,"roh":50,"artikel":5,"bilder":5},{"quelle":"Sony Alpha Rumors","ok":true,"roh":7,"artikel":6,"bilder":0},{"quelle":"Fuji Rumors","ok":true,"roh":5,"artikel":4,"bilder":0},{"quelle":"35mmc","ok":true,"roh":10,"artikel":10,"bilder":0},{"quelle":"Kosmo Foto","ok":true,"roh":10,"artikel":0,"bilder":0},{"quelle":"EMULSIVE","ok":true,"roh":20,"artikel":0,"bilder":0},{"quelle":"ADV Pulse","ok":true,"roh":10,"artikel":2,"bilder":0},{"quelle":"RideApart","ok":true,"roh":20,"artikel":14,"bilder":14},{"quelle":"Adventure Bike Rider","ok":true,"roh":10,"artikel":0,"bilder":0},{"quelle":"1000PS","ok":true,"roh":30,"artikel":16,"bilder":16},{"quelle":"ADVrider","ok":false,"artikel":0},{"quelle":"GEO Reisen","ok":true,"roh":30,"artikel":5,"bilder":5},{"quelle":"Goats on the Road","ok":true,"roh":10,"artikel":1,"bilder":1},{"quelle":"Atlas Obscura","ok":true,"roh":27,"artikel":4,"bilder":4},{"quelle":"scinexx","ok":true,"roh":10,"artikel":10,"bilder":5},{"quelle":"Spektrum","ok":true,"roh":20,"artikel":20,"bilder":20},{"quelle":"NASA","ok":true,"roh":10,"artikel":7,"bilder":7},{"quelle":"kicker Bundesliga","ok":true,"roh":20,"artikel":20,"bilder":0},{"quelle":"Stronger by Science","ok":true,"roh":15,"artikel":0,"bilder":0},{"quelle":"GameStar","ok":true,"roh":50,"artikel":43,"bilder":43}],"kandidaten":160,"ausgelassen":0,"bilder":{"ausFeed":21,"nachgeladen":1,"ohne":3,"fehler":"Request failed with status code 403"},"tokens":{"prompt_tokens":15420,"completion_tokens":5485,"total_tokens":20905,"prompt_tokens_details":{"cached_tokens":0,"audio_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0}},"kapitel":[{"t":0,"m":-1,"titel":"Begrüßung und Überblick"},{"t":12.2,"m":0,"titel":"CDU kündigt Senkung der Stromsteuer für alle an"},{"t":52.3,"m":1,"titel":"Nach Bas-Rückzug rückt Schweitzer ins Arbeitsministerium"},{"t":100.5,"m":2,"titel":"Keine bestätigte Energie-Waffenruhe im Ukraine-Krieg"},{"t":144.5,"m":3,"titel":"Huthi greifen erneut Ziele in Saudi-Arabien an"},{"t":195.8,"m":7,"titel":"KI-Agenten arbeiten oft besser mit geleertem Verlauf"},{"t":245.2,"m":8,"titel":"Deepmind-System löst jahrzehntealte Mathe-Probleme"},{"t":293.2,"m":9,"titel":"Microsoft setzt ab 2027 massiv auf eigenen KI-Chip"},{"t":347.8,"m":16,"titel":"Japans Kreuzfahrtbranche wirbt mit kurzen und günstigeren Reisen"},{"t":395.6,"m":18,"titel":"Google startet kostenloses Prüfwerkzeug für KI-Wasserzeichen"},{"t":445,"m":19,"titel":"Nikon-Wettbewerb aberkennt Preis wegen generativer KI"},{"t":493,"m":21,"titel":"BMW teasert kleine F 450 RR neben der F 450 GS"},{"t":541.1,"m":-2,"titel":"Heute entdeckt: Ein makedonisches Grab mit fast unberührten Fresken"},{"t":585.2,"m":-1,"titel":"Zum Schluss"}],"skriptAbs":["Guten Morgen, heute ist Montag, und bei sieben bis vierzehn Grad, viel Sonne, kaum Regen und wenig Wind ist das klar ein Motorradtag.","Wir starten mit dem Überblick. In Deutschland setzt die Union auf ein Thema, das sofort im Alltag ankommt. Bundeskanzler Merz hat nach einer Klausurtagung angekündigt, die Stromsteuer für Unternehmen und Privatleute auf das europäische Minimum zu senken. Bezahlt werden soll das laut CDU aus Spielräumen im Haushalt. Das ist vor allem deshalb wichtig, weil Energiepreise politisch weiter ein Reizthema bleiben. Die Ankündigung ist noch keine Umsetzung, aber sie markiert klar die Richtung. Die Regierung will bei Stromkosten sichtbar entlasten und verbindet das mit einem wirtschaftspolitischen Signal.","Ebenfalls in Berlin sorgt der Rückzug von Bärbel Bas für Bewegung. Nach ihrem Abschied als Arbeitsministerin und SPD-Co-Vorsitzende soll der frühere rheinland-pfälzische Ministerpräsident Schweitzer das Arbeitsministerium übernehmen. Gleichzeitig hat SPD-Chef Klingbeil angekündigt, die gesamte Parteiführung um den Jahreswechsel neu wählen zu lassen. Das ist mehr als ein normaler Personalwechsel. Es zeigt, dass aus einem Rücktritt schnell eine breitere Neuordnung werden kann. Für die Koalition bedeutet das zusätzliche Unruhe, weil ein zentrales Ministerium neu besetzt wird und die SPD zugleich ihre eigene Spitze sortieren muss.","Beim Ukraine-Krieg bleibt die Lage unübersichtlich. US-Präsident Trump hatte eine Feuerpause für Angriffe auf Energieanlagen angekündigt. Russland hat eine solche Vereinbarung aber nicht bestätigt. Aus Berichten geht zudem hervor, dass die Angriffe auf die ukrainische Energieinfrastruktur weitergehen. Das heißt unterm Strich: Von einer belastbaren Energie-Waffenruhe ist derzeit nichts zu sehen. Gerade bei solchen Ankündigungen lohnt der nüchterne Blick auf die Bestätigung durch beide Seiten. Solange die Angriffe weiterlaufen und Moskau nicht mitzieht, bleibt das eher eine politische Behauptung als eine überprüfbare Entspannung.","Auch im Nahen Osten gibt es keine Beruhigung. Die Huthi-Miliz aus dem Jemen hat erneut Flughäfen in Saudi-Arabien angegriffen, darunter den Flughafen in Riad. Außerdem wurden wieder Energieanlagen getroffen. Iran bietet nun Vermittlungsgespräche an, aber die militärische Eskalation läuft erst einmal weiter. Wichtig daran ist nicht nur die regionale Dimension. Angriffe auf Flughäfen und Energieziele zeigen, wie verletzlich zivile Infrastruktur in solchen Konflikten ist. Das macht die Lage wirtschaftlich und sicherheitspolitisch sofort relevanter, weit über die unmittelbare Region hinaus. Damit zum Beruf und zu drei Themen, die man direkt einordnen kann.","Am praktischsten ist heute eine neue Beobachtung zu KI-Agenten. Microsoft-Forscher sagen, dass autonome Agenten oft schlechter werden, wenn ihr Chat-Verlauf immer länger wird. Der Grund sei, dass sie in einer Art Ideen-Sackgasse hängen bleiben. Die vorgeschlagene Methode heißt Fork-and-Flush. Dabei wird der Gesprächsverlauf gelöscht, während der Arbeitsbereich erhalten bleibt. Laut Studie bringt das deutlich bessere Ergebnisse bei gleichem Rechenbudget. Für die Praxis ist die Botschaft ziemlich klar. Nicht jeder zusätzliche Kontext hilft. Bei Agenten kann ein sauberer Neustart mit gesicherten Zwischenergebnissen sinnvoller sein als ein endloses Weiterreden im selben Verlauf.","Spannend, wenn auch weniger direkt nutzbar, ist die Meldung von Google Deepmind. AlphaProof Nexus hat laut einer in Science veröffentlichten Studie Dutzende offene Mathematikprobleme gelöst, darunter neun Erdős-Probleme. Zwei davon waren seit sechsundfünfzig Jahren offen. Das Bemerkenswerte ist nicht nur die Zahl, sondern auch der Rahmen. Die Ergebnisse wurden vorab begutachtet. In einer Zeit, in der viele KI-Behauptungen schnell veröffentlicht werden, ist das ein wichtiges Signal. Für den Alltag heißt das noch nicht, dass dein nächster Assistent plötzlich mathematische Forschung übernimmt. Aber es zeigt, wie weit spezialisierte Systeme beim strukturierten Schlussfolgern gekommen sind.","Bei der Infrastruktur hinter KI setzt Microsoft auf eine große eigene Wette. Der Konzern will seinen Azure-Maia-Chip ab dem Jahr zweitausendsiebenundzwanzig zum Hauptsystem für KI-Inferenz machen und das im Gigawatt-Maßstab. Der kommende Maia dreihundert soll vierzig Prozent mehr Token pro Megawatt liefern als führende Grafikprozessoren. Das klingt erst einmal sehr nach Rechenzentrum, ist aber für Nutzer trotzdem relevant. Denn wenn Inferenz effizienter wird, sinken langfristig die Kosten pro Ausgabe. Gerade für alles, was mit Agenten, Automatisierung und dauerhaft laufenden KI-Diensten zu tun hat, ist das fast wichtiger als die nächste spektakuläre Modellankündigung. Und jetzt zum privaten Teil.","In Japan verändert sich gerade ein eher klassisches Reisesegment. Die Kreuzfahrtbranche setzt zunehmend auf kürzere und günstigere Reisen, um jüngere Menschen anzusprechen. Neue Schiffe sollen Reisen innerhalb Japans anbieten, die weniger kosten und auch ohne langen Urlaub buchbar sind. Das ist interessant, weil es viel über Alltag und Freizeitkultur sagt. Reisen werden stärker in kleine Zeitfenster gepackt und weniger als großes Luxusprojekt verkauft. Für Japan passt das gut zu einem Land, in dem Mobilität, Taktung und kurze Auszeiten oft anders organisiert sind als in klassischen Fernreisebildern. Es ist also weniger Glamour, mehr alltagstaugliche Bewegung.","Bei der Fotografie geht es heute um die Frage, wie man Echtheit überhaupt noch prüft. Google hat mit SynthID Detector ein kostenloses Werkzeug veröffentlicht, das nach einem bestimmten KI-Wasserzeichen suchen kann. Die Quelle betont aber auch die Grenzen. Das Tool ist also kein Wahrheitsdetektor für jedes Bild. Trotzdem ist die Richtung wichtig. Je mehr fotorealistische Inhalte generiert werden, desto stärker braucht es technische Hilfen, um Herkunft sichtbar zu machen. Für Fotografen ist das nicht nur ein Medienthema. Es berührt direkt den Wert von dokumentarischen Bildern, Wettbewerben und am Ende auch das Vertrauen in das, was eine Kamera tatsächlich gesehen hat.","Wie real dieses Problem schon ist, zeigt ein Fall bei Nikon. Dort wurde einem Beitrag in einem Wettbewerb der erste Platz aberkannt, weil generative KI im Spiel war. Mehr wissen wir aus der Meldung nicht, aber das reicht schon für die Einordnung. Fotowettbewerbe geraten unter Druck, ihre Regeln klarer zu formulieren und auch technisch besser zu prüfen. Für alle, die fotografieren lernen wollen, ist das fast eine paradoxe Entwicklung. Einerseits wird Bildgestaltung demokratischer. Andererseits wird gerade das glaubwürdige, sauber entstandene Foto wieder wertvoller. Authentizität ist damit nicht nur ein Stilbegriff, sondern zunehmend eine überprüfbare Kategorie.","Zum Motorrad noch ein Blick auf den Markt der leichten Maschinen. BMW hat eine F vierhundertfünfzig RR angeteasert und parallel gibt es neue Details zur F vierhundertfünfzig GS. Das deutet darauf hin, dass BMW seine kleinere Zweizylinder-Plattform breiter ausrollen will. Interessant ist das vor allem, weil der Markt für leichtere und bezahlbarere Motorräder gerade viel Bewegung hat. Wenn große Hersteller dort ernster einsteigen, verändert das auch das Angebot für Einsteiger, Alltagsfahrer und Leute, die lieber mit weniger Gewicht unterwegs sind. Für Reiseenduro-Fans ist das zwar noch kein fertiges Urteil, aber definitiv ein Segment, das man im Auge behalten kann.","Und zum Schluss noch Heute entdeckt. Unter einem zwölf Meter hohen Grabhügel in Griechenland liegt das makedonische Grab von Agios Athanasios. Das Erstaunliche daran sind nicht geraubte Schätze, sondern das, was geblieben ist. Grabplünderer nahmen einst das Gold mit, ließen die rund zweitausendvierhundert Jahre alten Fresken aber nahezu unberührt zurück. Gerade dieser Zufall macht den Ort heute so faszinierend. Man denkt bei antiken Gräbern oft an Verlust. Hier ist es umgekehrt. Das Wertvollste für uns waren am Ende nicht die Metalle, sondern die Bilder an den Wänden, die die Zeit überstanden haben.","Ich wünsche dir einen guten Start in die Woche."]}}}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('d').textContent);
+  try { var th = localStorage.getItem('hz-t'); if (th) document.documentElement.setAttribute('data-t', th); } catch (x) {}
+  var tq = /[?&]t=(dark|light)/.exec(location.search); if (tq) document.documentElement.setAttribute('data-t', tq[1]);
+  var app = document.getElementById('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MO = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var dt = function (d) { var p = String(d).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  var lang = function (d) { var x = dt(d); return WT[x.getUTCDay()] + ', ' + x.getUTCDate() + '. ' + MO[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); };
+  var kurzTag = function (d) { var x = dt(d); return WT[x.getUTCDay()].slice(0, 2) + ' ' + x.getUTCDate() + '.' + (x.getUTCMonth() + 1) + '.'; };
+  var zeit = function (s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+  window.hz = function (img) { var p = img.parentNode, s = document.createElement('span'); s.textContent = img.getAttribute('data-r') || ''; p.className += ' pic--empty'; p.innerHTML = ''; p.appendChild(s); };
+  var e = D.aktuell;
+  if (!e) { app.innerHTML = '<div class="wrap mast"><div class="mast__name">HORI<span>Z</span>ON</div><div class="mast__rule"></div><p style="padding:3rem 0">Noch keine Ausgabe. Die erste erscheint morgen früh.</p></div>'; return; }
+  var f = e.f || {};
+  var ml = f.meldungen || [];
+  var kap = f.kapitel || [];
+  var blockVon = function (m) { if (m.block) return m.block; return /Welt|Wirtschaft/.test(m.rubrik) ? 'A' : (/KI|Technik/.test(m.rubrik) ? 'B' : 'C'); };
+  var bildVon = function (m) { if (m.bild) return m.bild; var q = (m.quellen || []).filter(function (x) { return x.bild; })[0]; return q ? q.bild : ''; };
+  var kapVon = function (i) { for (var k = 0; k < kap.length; k++) if (kap[k].m === i) return k; return -1; };
+
+  var pic = function (m, extra) {
+    var b = bildVon(m);
+    return '<div class="pic' + (b ? '' : ' pic--empty') + '">' + (b ? '<img src="' + esc(b) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-r="' + esc(m.rubrik || '') + '" onerror="hz(this)">' : '<span>' + esc(m.rubrik || '') + '</span>') + '</div>';
+  };
+  var foot = function (m, i) {
+    var k = kapVon(i);
+    var h = k >= 0 ? '<button class="hear meta" data-k="' + k + '"><span class="tri"></span>ab ' + zeit(kap[k].t) + '</button>' : '';
+    var ges = {}; var q = (m.quellen || []).filter(function (x) { if (ges[x.quelle]) return false; ges[x.quelle] = 1; return true; }).slice(0, 2).map(function (x) { return '<a class="meta" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.quelle) + '</a>'; }).join('');
+    return '<div class="story__foot">' + h + q + fbk(m, i) + '</div>';
+  };
+  var story = function (m, i, opt) {
+    opt = opt || {};
+    var link = (m.quellen && m.quellen[0]) ? m.quellen[0].link : '#';
+    return '<article class="story" id="m' + i + '">' + (opt.nopic ? '' : pic(m))
+      + '<div><span class="tag meta">' + esc(m.rubrik) + (m.update ? ' · Update' : '') + '</span><h3><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(m.ueberschrift) + '</a></h3>'
+      + (opt.kurz ? '' : '<p class="story__text">' + esc(m.text) + '</p>')
+      + (m.warum && !opt.kurz ? '<p class="story__why"><b>Für dich:</b> ' + esc(m.warum) + '</p>' : '')
+      + foot(m, i) + '</div></article>';
+  };
+
+  // Drei Seiten in einer Datei: Überblick, Beruf, Privat. Der Player bleibt beim Wechsel stehen.
+  var SEITEN = {
+    start: { name: 'Überblick', sub: 'Das Wichtigste des Tages' },
+    beruf: { name: 'Beruf', sub: 'KI, Wirtschaft, Karriere', text: 'Was dich beruflich weiterbringt: KI und Technik, Wirtschaft und Karriere.' },
+    privat: { name: 'Privat', sub: 'Fotografie, Motorrad, Reisen', text: 'Fotografie, Motorrad, Reisen, Fußball und was sonst Freude macht.' }
+  };
+  var seiteVon = function (m) { if (m.seite) return m.seite === 'ueberblick' ? 'start' : (m.seite === 'beruf' ? 'beruf' : 'privat'); var r = String(m.rubrik || ''); if (/Welt/.test(r)) return 'start'; if (/Wirtschaft|KI|Technik|Karriere|Logistik/.test(r)) return 'beruf'; return 'privat'; };
+  var idx = ml.map(function (m, i) { return i; });
+  var S0 = idx.filter(function (i) { return seiteVon(ml[i]) === 'start'; });
+  if (!S0.length) S0 = idx;
+  var leadI = S0.length ? S0[0] : 0;
+  if (S0.length && !bildVon(ml[leadI])) { var mb = S0.filter(function (i) { return bildVon(ml[i]); })[0]; if (mb != null) leadI = mb; }
+  var von = function (s) { return idx.filter(function (i) { return seiteVon(ml[i]) === s; }); };
+  var neueste = D.folgen.length ? D.folgen[0].datum : e.datum;
+  var url = function (s, d) { d = d || e.datum; var p = []; if (d !== neueste) p.push('d=' + d); if (s && s !== 'start') p.push('s=' + s); return D.base + (p.length ? '?' + p.join('&') : ''); };
+  var anzahl = function (n) { return n + (n === 1 ? ' Meldung' : ' Meldungen'); };
+
+  var kurz = (f.kurz && f.kurz.length) ? f.kurz : ml.slice(0, 5).map(function (m, i) { return { stichwort: m.rubrik, satz: m.ueberschrift, m: i }; });
+  var w = f.wetterDaten;
+  var wx = w ? '<b>' + esc(w.min) + ' bis ' + esc(w.max) + '°</b> · ' + esc(w.kurz) + (w.motorrad ? ' · <i>Motorradtag</i>' : '') + (w.foto ? ' · <i>Fotolicht</i>' : '') + ((w.tage || []).slice(1).map(function (x) { return ' · ' + esc(x.tag) + ' ' + esc(x.min) + '/' + esc(x.max) + '°'; }).join('')) : esc(String(f.wetter || '').replace('Hamburg heute: ', '').split(', Wind')[0]);
+  var lead = ml[leadI];
+  var minuten = Math.max(1, Math.round((e.dauer || 0) / 60));
+  var cur = (/[?&]s=(beruf|privat)\b/.exec(location.search) || [])[1] || 'start';
+
+  // Rückmeldung je Meldung: mehr davon, weniger davon (nicht beim Weltgeschehen), merken.
+  var stand = D.stand || {};
+  var gemerkt = (D.gemerkt || []).slice();
+  var fbk = function (m, i) {
+    var l = (m.quellen && m.quellen[0]) ? m.quellen[0].link : '';
+    if (!l || !D.fb) return '';
+    var s = stand[l] || {};
+    var b = function (w, txt, an, titel) { return '<button class="fb meta" data-fb="' + w + '" data-i="' + i + '" aria-pressed="' + (an ? 'true' : 'false') + '" title="' + titel + '">' + txt + '</button>'; };
+    return '<span class="fbs">' + (seiteVon(m) === 'start' ? '' : b('mehr', '+ mehr', s.w === 'mehr', 'Mehr davon') + b('weniger', '&minus; weniger', s.w === 'weniger', 'Weniger davon')) + b('merken', 'merken', !!s.g, 'Auf die Merkliste') + '</span>';
+  };
+  var kopf = function () {
+    return '<header class="wrap mast"><div class="mast__top"><span class="meta">' + esc(lang(e.datum)) + ' · Ausgabe ' + esc(e.nr) + '</span><span class="meta wx">Hamburg · ' + wx + ' <button class="thm" data-thm aria-label="Hell oder dunkel">&#9680;</button></span></div>'
+      + '<div class="mast__name"><a href="' + esc(url('start')) + '" data-s="start">HORI<span>Z</span>ON</a></div><div class="mast__rule"></div>'
+      + '<nav class="tabs" aria-label="Seiten">' + ['start', 'beruf', 'privat'].map(function (s) { return '<a href="' + esc(url(s)) + '" data-s="' + s + '"' + (s === cur ? ' aria-current="page"' : '') + '><b>' + esc(SEITEN[s].name) + '</b><small>' + esc(SEITEN[s].sub) + '</small></a>'; }).join('') + '</nav>'
+      + '<nav class="days" aria-label="Ausgaben">' + D.folgen.slice(0, 14).map(function (x) { return '<a href="' + esc(url(cur, x.datum)) + '"' + (x.datum === e.datum ? ' aria-current="page"' : '') + '>' + esc(kurzTag(x.datum)) + '</a>'; }).join('') + '</nav></header>';
+  };
+  var liste = function (ix) { return ix.map(function (i) { return story(ml[i], i); }).join(''); };
+  var spalten = function (ix, extra) { if (ix.length === 1) return '<div class="solo' + (extra ? ' solo--more' : '') + '">' + liste(ix) + '</div>'; return '<div class="cols' + (extra || '') + '" style="--n:' + Math.min(3, ix.length) + '">' + liste(ix) + '</div>'; };
+  var kopfzeile = function (s, n) { return '<section class="phead"><span class="meta">' + esc(lang(e.datum)) + ' · ' + anzahl(n) + '</span><h1>' + esc(SEITEN[s].name) + '</h1><p>' + esc(SEITEN[s].text) + '</p></section>' + (n ? '' : '<p class="leer">Heute gibt es in diesem Bereich nichts, das es in die Ausgabe geschafft hat.</p>'); };
+  var gross = function (ix) { if (ix.length < 3) return spalten(ix); return '<div class="duo">' + liste(ix.slice(0, 2)) + '</div>' + spalten(ix.slice(2), ' cols--more'); };
+  var gruppen = function (ix, defs) { var rest = ix.slice(), aus = []; defs.forEach(function (d) { var g = rest.filter(function (i) { return d[1].test(ml[i].rubrik); }); rest = rest.filter(function (i) { return g.indexOf(i) < 0; }); if (g.length) aus.push([d[0], g]); }); if (rest.length) aus.push([aus.length ? 'Außerdem' : '', rest]); return aus; };
+  var tuer = function (s) {
+    var ix = von(s);
+    var mitBild = ix.filter(function (i) { return i !== leadI && bildVon(ml[i]); })[0];
+    return '<a class="door door--' + s + '" href="' + esc(url(s)) + '" data-s="' + s + '"><span class="meta">' + anzahl(ix.length) + '</span><h3>' + esc(SEITEN[s].name) + '</h3><p class="door__sub">' + esc(SEITEN[s].sub) + '</p>'
+      + (mitBild != null ? '<div class="pic"><img src="' + esc(bildVon(ml[mitBild])) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>' : '')
+      + '<ol>' + ix.slice(0, 4).map(function (i) { return '<li><span class="meta">' + esc(ml[i].rubrik) + '</span>' + esc(ml[i].ueberschrift) + '</li>'; }).join('') + '</ol>'
+      + '<span class="door__go">Zur Seite ' + esc(SEITEN[s].name) + ' &rarr;</span></a>';
+  };
+  // Betrieb: Umfang und Verbrauch der letzten Ausgaben, dazu Quellen, die an allen diesen Tagen nichts beigetragen haben.
+  var betrieb = function () {
+    var mit = D.folgen.filter(function (x) { return x.st; });
+    if (!mit.length) return '';
+    var tsd = function (n) { return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var zeilen = mit.map(function (x) { var s = x.st; return '<tr><td>' + esc(kurzTag(x.datum)) + '</td><td>' + s.m + '</td><td>' + tsd(s.w) + '</td><td>' + zeit(x.dauer) + '</td><td>' + tsd(s.z) + '</td><td>' + tsd(s.ti) + ' / ' + tsd(s.to) + '</td><td>' + s.qo + ' von ' + s.qn + '</td></tr>'; }).join('');
+    var still = '';
+    if (mit.length >= 3) { var z = {}; mit.forEach(function (x) { x.st.leer.forEach(function (q) { z[q] = (z[q] || 0) + 1; }); }); var nie = Object.keys(z).filter(function (q) { return z[q] === mit.length; }); if (nie.length) still = '<p>Ohne Beitrag in allen ' + mit.length + ' Ausgaben: ' + esc(nie.join(', ')) + '.</p>'; }
+    return '<details class="betrieb"><summary>Betrieb und Zahlen</summary><div class="betrieb__wrap"><table><thead><tr><th>Tag</th><th>Meldungen</th><th>Wörter</th><th>Minuten</th><th>Zeichen gesprochen</th><th>Token rein / raus</th><th>Quellen</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>' + still + '<p>Die Kosten ergeben sich aus den Token der Redaktion und den gesprochenen Zeichen. Den Betrag in Euro zeigt die Abrechnung bei OpenAI.</p></details>';
+  };
+  var fuss = function () {
+    var st = f.quellenstatus || [];
+    return '<footer class="colo"><p>HORIZON · persönliches Morgenbriefing<br>Ausgabe ' + esc(e.nr) + ' · erzeugt ' + esc(e.erzeugt || '') + '</p>'
+      + '<p>' + st.filter(function (s) { return s.ok; }).length + ' von ' + st.length + ' Quellen erreichbar<br>' + esc(f.kandidaten || 0) + ' Kandidaten gesichtet · ' + ml.length + ' Meldungen</p>'
+      + '<p>Auswahl und Text mit KI<br>Links, Quellen und Bilder aus den Originalfeeds</p></footer>'
+      + betrieb()
+      + ((f.skriptAbs && f.skriptAbs.length) ? '<details><summary>Skript der Ausgabe lesen</summary>' + f.skriptAbs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>' : '');
+  };
+
+  var start = function () {
+    var h = '<section class="front">';
+    if (lead) {
+      var ll = (lead.quellen && lead.quellen[0]) ? lead.quellen[0].link : '#';
+      h += '<article class="lead" id="m' + leadI + '">' + (bildVon(lead) ? '<div class="lead__img"><img src="' + esc(bildVon(lead)) + '" alt="" referrerpolicy="no-referrer" fetchpriority="high" onerror="this.parentNode.remove()"></div>' : '')
+        + '<span class="tag meta" style="margin-top:var(--s4)">' + esc(lead.rubrik) + '</span><h1><a href="' + esc(ll) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + esc(lead.ueberschrift) + '</a></h1>'
+        + '<p class="lead__text">' + esc(lead.text) + '</p>' + (lead.warum ? '<p class="story__why" style="margin-top:var(--s3)"><b>Für dich:</b> ' + esc(lead.warum) + '</p>' : '') + foot(lead, leadI) + '</article>';
+    }
+    h += '<aside class="brief"><h2>Heute in einer Minute</h2><div class="listen"><button data-hoeren><span class="tri"></span>Ausgabe hören<small>' + minuten + ' MIN</small></button></div><ul>' + kurz.slice(0, 6).map(function (k) { return '<li><button data-go="' + (k.m == null ? '' : k.m) + '"><b>' + esc(k.stichwort) + '</b>' + esc(k.satz) + '</button></li>'; }).join('') + '</ul></aside></section>';
+    var zl = f.zahlen || [];
+    if (zl.length) {
+      var komma = function (n, st) { return Number(n).toFixed(st).replace('.', ','); };
+      var pm = function (n) { return (n > 0 ? '+' : '') + komma(n, 2) + ' %'; };
+      h += '<section class="zahlen"><span class="meta zahlen__kopf">' + (zl.length === 1 ? 'Zahl des Tages' : 'Zahlen des Tages') + '</span>' + zl.map(function (z) { return '<div class="zahl"><strong>' + komma(z.wert, z.stellen) + '</strong><div><b>' + esc(z.name) + ' für einen Euro</b><p>' + esc(z.grund) + '. ' + pm(z.tag) + ' zum Vortag, ' + pm(z.woche) + ' in einer Woche. ' + esc(z.richtung) + '</p></div></div>'; }).join('') + '</section>';
+    }
+    var W = von('start').filter(function (i) { return i !== leadI; });
+    if (W.length) h += '<section class="sec"><h2>Welt</h2>' + spalten(W) + '</section>';
+    var tops = ['beruf', 'privat'].map(function (s) { return von(s).filter(function (i) { return ml[i].top; })[0]; }).filter(function (i) { return i != null; });
+    if (tops.length) h += '<section class="sec"><h2>Aus deinen Bereichen</h2>' + (tops.length === 1 ? spalten(tops) : '<div class="cols" style="--n:2">' + liste(tops) + '</div>') + '</section>';
+    h += '<section class="sec"><h2>Mehr von heute</h2><div class="doors">' + tuer('beruf') + tuer('privat') + '</div></section>';
+    if (f.entdeckt) {
+      var en = f.entdeckt, ek = kapVon(-2);
+      h += '<section class="found"><div class="found__body"><span class="meta">Heute entdeckt</span><h2>' + esc(en.ueberschrift) + '</h2><p>' + esc(en.text) + '</p><div class="story__foot">'
+        + (ek >= 0 ? '<button class="hear meta" data-k="' + ek + '"><span class="tri"></span>ab ' + zeit(kap[ek].t) + '</button>' : '')
+        + (en.quellen || []).slice(0, 1).map(function (x) { return '<a class="meta" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.quelle) + '</a>'; }).join('') + '</div></div>'
+        + (bildVon(en) ? '<div class="pic"><img src="' + esc(bildVon(en)) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>' : '') + '</section>';
+    }
+    if (gemerkt.length) h += '<section class="sec arch"><h2>Gemerkt</h2><ol>' + gemerkt.slice(0, 20).map(function (x) { return '<li><a href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer"><span class="meta">' + esc(x.rubrik || '') + '</span><strong>' + esc(x.titel) + '</strong><span class="meta">' + esc(x.quelle || '') + '</span></a></li>'; }).join('') + '</ol></section>';
+    var alt = D.folgen.filter(function (x) { return x.datum !== e.datum; });
+    if (alt.length) h += '<section class="sec arch"><h2>Frühere Ausgaben</h2><ol>' + alt.slice(0, 30).map(function (x) { return '<li><a href="' + esc(url('start', x.datum)) + '"><span class="meta">' + esc(lang(x.datum)) + '</span><strong>' + esc(x.titel) + '</strong><span class="meta">' + Math.max(1, Math.round((x.dauer || 0) / 60)) + ' Min</span></a></li>'; }).join('') + '</ol></section>';
+    return h;
+  };
+  var beruf = function () {
+    var alle = von('beruf');
+    var h = kopfzeile('beruf', alle.length);
+    if (f.tipp && f.tipp.text) { var tq = (f.tipp.quellen || [])[0]; h += '<section class="tipp"><span class="meta">Das kannst du heute ausprobieren</span><p>' + esc(f.tipp.text) + '</p>' + (tq ? '<div class="story__foot"><a class="meta" href="' + esc(tq.link) + '" target="_blank" rel="noopener noreferrer">' + esc(tq.quelle) + '</a></div>' : '') + '</section>'; }
+    gruppen(alle, [['KI und Automatisierung', /KI|Automatisierung|Technik/], ['Karriere', /Karriere/], ['Wirtschaft und Logistik', /Wirtschaft|Logistik/]]).forEach(function (g, n) {
+      var ix = g[1];
+      h += '<section class="sec">' + (g[0] ? '<h2>' + esc(g[0]) + '</h2>' : '') + ((n === 0 && ix.length > 1) ? '<div class="feat"><div class="feat__main">' + story(ml[ix[0]], ix[0]) + '</div><div class="feat__list">' + liste(ix.slice(1)) + '</div></div>' : (ix.length === 1 ? spalten(ix) : '<div class="dense">' + liste(ix) + '</div>')) + '</section>';
+    });
+    return h;
+  };
+  var privat = function () {
+    var alle = von('privat');
+    var h = kopfzeile('privat', alle.length);
+    gruppen(alle, [['Fotografie', /Foto|Analog/], ['Motorrad', /Motorrad/], ['Reisen und Welt', /Reisen|Japan|Asien/]]).forEach(function (g) {
+      h += '<section class="sec">' + (g[0] ? '<h2>' + esc(g[0]) + '</h2>' : '') + gross(g[1]) + '</section>';
+    });
+    return h;
+  };
+
+  app.innerHTML = '<div id="top"></div><main class="wrap" id="view"></main>'
+    + '<div class="dock"><div class="dock__in"><button class="dock__play" id="pp" aria-label="Abspielen"><span class="tri"></span></button>'
+    + '<div class="dock__now"><b id="now">' + esc(e.titel) + '</b><span id="tm">0:00 / ' + zeit(e.dauer) + '</span></div>'
+    + '<div class="bar" id="bar"><div class="bar__fill" id="fill"></div>' + kap.map(function (k) { return e.dauer ? '<span class="bar__tick" style="left:' + (k.t / e.dauer * 100) + '%"></span>' : ''; }).join('') + '</div>'
+    + '<div class="dock__ctl">' + (kap.length ? '<button id="prev" aria-label="Voriges Thema">&#9664;&#9664;</button><button id="next" aria-label="Nächstes Thema">&#9654;&#9654;</button>' : '') + '<button id="sp" class="t">1×</button></div></div>'
+    + '<audio id="au" preload="metadata" src="' + esc(e.audio) + '"></audio></div>';
+  var zeige = function (s, merken) {
+    cur = SEITEN[s] ? s : 'start';
+    document.body.setAttribute('data-s', cur);
+    document.getElementById('top').innerHTML = kopf();
+    document.getElementById('view').innerHTML = (cur === 'beruf' ? beruf() : (cur === 'privat' ? privat() : start())) + fuss();
+    document.title = 'HORIZON · ' + (cur === 'start' ? '' : SEITEN[cur].name + ' · ') + lang(e.datum);
+    if (merken) { try { history.pushState({ s: cur }, '', url(cur)); } catch (x) {} window.scrollTo(0, 0); }
+  };
+  zeige(cur, false);
+  window.addEventListener('popstate', function (ev) { zeige((ev.state && ev.state.s) || 'start', false); });
+
+  var au = document.getElementById('au'), pp = document.getElementById('pp'), fill = document.getElementById('fill'), tm = document.getElementById('tm'), now = document.getElementById('now'), bar = document.getElementById('bar');
+  var dauer = function () { return e.dauer || ((isFinite(au.duration) && au.duration > 0) ? au.duration : 0); };
+  var aktKap = function () { var c = -1; for (var i = 0; i < kap.length; i++) if (au.currentTime >= kap[i].t - .2) c = i; return c; };
+  var zeichne = function () {
+    var d = dauer(); fill.style.width = (d ? au.currentTime / d * 100 : 0) + '%';
+    tm.textContent = zeit(au.currentTime) + ' / ' + zeit(d);
+    var c = aktKap(); now.textContent = (c >= 0 && kap[c].titel) ? kap[c].titel : e.titel;
+  };
+  var toggle = function () { if (au.paused) au.play(); else au.pause(); };
+  pp.addEventListener('click', toggle);
+  au.addEventListener('play', function () { pp.setAttribute('data-on', ''); pp.setAttribute('aria-label', 'Pause'); });
+  au.addEventListener('pause', function () { pp.removeAttribute('data-on'); pp.setAttribute('aria-label', 'Abspielen'); });
+  au.addEventListener('timeupdate', zeichne); au.addEventListener('loadedmetadata', zeichne);
+  var springe = function (t) { au.currentTime = Math.max(0, t); zeichne(); if (au.paused) au.play(); };
+  var suchen = function (ev) { var r = bar.getBoundingClientRect(); var x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)); au.currentTime = x * dauer(); zeichne(); };
+  var zieht = false;
+  bar.addEventListener('pointerdown', function (ev) { zieht = true; bar.setPointerCapture(ev.pointerId); suchen(ev); });
+  bar.addEventListener('pointermove', function (ev) { if (zieht) suchen(ev); });
+  bar.addEventListener('pointerup', function () { zieht = false; });
+  app.addEventListener('click', function (ev) {
+    var k = ev.target.closest('[data-k]'); if (k) { springe(kap[+k.getAttribute('data-k')].t); return; }
+    if (ev.target.closest('[data-hoeren]')) { toggle(); return; }
+    var fb = ev.target.closest('[data-fb]');
+    if (fb) {
+      var fm = ml[+fb.getAttribute('data-i')], q0 = fm.quellen[0], fw = fb.getAttribute('data-fb'), fs = stand[q0.link] || (stand[q0.link] = {}), wert, enc = encodeURIComponent;
+      if (fw === 'merken') {
+        fs.g = fs.g ? 0 : 1; wert = fs.g ? 'merken' : 'entmerken';
+        gemerkt = gemerkt.filter(function (x) { return x.link !== q0.link; });
+        if (fs.g) gemerkt.unshift({ titel: fm.ueberschrift, link: q0.link, quelle: q0.quelle, rubrik: fm.rubrik, datum: e.datum });
+      } else { fs.w = fs.w === fw ? 'neutral' : fw; wert = fs.w; }
+      try { fetch(D.fb + '?' + ['w=' + wert, 'd=' + e.datum, 's=' + enc(fm.seite || ''), 'r=' + enc(fm.rubrik || ''), 'q=' + enc(q0.quelle || ''), 't=' + enc(fm.ueberschrift || ''), 'l=' + enc(q0.link)].join('&'), { mode: 'no-cors', keepalive: true }); } catch (x) {}
+      [].forEach.call(fb.parentNode.querySelectorAll('[data-fb]'), function (b) { var k = b.getAttribute('data-fb'); b.setAttribute('aria-pressed', (k === 'merken' ? !!fs.g : fs.w === k) ? 'true' : 'false'); });
+      return;
+    }
+    if (ev.target.closest('[data-thm]')) { var R = document.documentElement, dunkel = R.getAttribute('data-t') ? R.getAttribute('data-t') === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); R.setAttribute('data-t', dunkel ? 'light' : 'dark'); try { localStorage.setItem('hz-t', dunkel ? 'light' : 'dark'); } catch (x) {} return; }
+    var s = ev.target.closest('[data-s]'); if (s) { ev.preventDefault(); zeige(s.getAttribute('data-s'), true); return; }
+    var g = ev.target.closest('[data-go]'); if (g && g.getAttribute('data-go') !== '') { var gi = +g.getAttribute('data-go'); var el = document.getElementById('m' + gi); if (!el && ml[gi]) { zeige(seiteVon(ml[gi]), true); el = document.getElementById('m' + gi); } if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  var pv = document.getElementById('prev'), nx = document.getElementById('next'), sp = document.getElementById('sp');
+  if (pv) pv.addEventListener('click', function () { var c = aktKap(); springe(c > 0 ? (au.currentTime - kap[c].t > 3 ? kap[c].t : kap[c - 1].t) : 0); });
+  if (nx) nx.addEventListener('click', function () { var c = aktKap(); if (c < kap.length - 1) springe(kap[c + 1].t); });
+  var tempo = [1, 1.15, 1.3, 1.5], ti = 0;
+  sp.addEventListener('click', function () { ti = (ti + 1) % tempo.length; au.playbackRate = tempo[ti]; sp.textContent = String(tempo[ti]).replace('.', ',') + '×'; });
+})();
+</script>
+<div id="demo-note" role="note">Demo: one real issue from October 2026 with placeholder images, without audio. <a href="https://github.com/td-sundermeyer/horizon">How it is built</a></div></body>
+</html>
